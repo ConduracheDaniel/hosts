@@ -1,0 +1,416 @@
+Script started on 2025-11-26 12:07:34+02:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="120" LINES="30"]
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ ftp ftp.funet.fi
+[?2004lCommand 'ftp' not found, but can be installed with:
+sudo apt install tnftp          # version 20230507-2, or
+sudo apt install ftp-ssl        # version 0.17.34+really0.17-1
+sudo apt install gftp-text      # version 2.9.1~beta-2
+sudo apt install inetutils-ftp  # version 2:2.4-3ubuntu1
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ sudo apt insta;[Kll tnftp
+[?2004l[sudo] password for dani: 
+Reading package lists... 0%Reading package lists... 100%Reading package lists... Done
+Building dependency tree... 0%Building dependency tree... 0%Building dependency tree... 50%Building dependency tree... 50%Building dependency tree... Done
+Reading state information... 0% Reading state information... 0%Reading state information... Done
+The following NEW packages will be installed:
+  tnftp
+0 upgraded, 1 newly installed, 0 to remove and 20 not upgraded.
+Need to get 103 kB of archives.
+After this operation, 239 kB of additional disk space will be used.
+[33m0% [Working][0m            Get:1 http://archive.ubuntu.com/ubuntu noble/main amd64 tnftp amd64 20230507-2build3 [103 kB]
+[33m1% [1 tnftp 765 B/103 kB 1%][0m[33m                            100% [Working][0m              Fetched 103 kB in 1s (171 kB/s)
+
+7[0;29r8[1ASelecting previously unselected package tnftp.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 52088 files and directories currently installed.)
+Preparing to unpack .../tnftp_20230507-2build3_amd64.deb ...
+7[30;0f[42m[30mProgress: [  0%][49m[39m [..................................................................................................] 87[30;0f[42m[30mProgress: [ 20%][49m[39m [###################...............................................................................] 8Unpacking tnftp (20230507-2build3) ...
+7[30;0f[42m[30mProgress: [ 40%][49m[39m [#######################################...........................................................] 8Setting up tnftp (20230507-2build3) ...
+7[30;0f[42m[30mProgress: [ 60%][49m[39m [##########################################################........................................] 8update-alternatives: using /usr/bin/tnftp to provide /usr/bin/ftp (ftp) in auto mode
+7[30;0f[42m[30mProgress: [ 80%][49m[39m [##############################################################################....................] 8Processing triggers for man-db (2.12.0-4build2) ...
+
+7[0;30r8[1A[J[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ sudo apt install tnftp
+[?2004lReading package lists... 0%Reading package lists... 100%Reading package lists... Done
+Building dependency tree... 0%Building dependency tree... 0%Building dependency tree... 50%Building dependency tree... 50%Building dependency tree... Done
+Reading state information... 0% Reading state information... 0%Reading state information... Done
+tnftp is already the newest version (20230507-2build3).
+0 upgraded, 0 newly installed, 0 to remove and 20 not upgraded.
+^[[A[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ sudo apt install tnftp[6Pftp ftp.funet.fi
+[?2004lTrying 193.166.3.2:21 ...
+Connected to ftp.funet.fi.
+220---------- Welcome to Pure-FTPd [privsep] [TLS] ----------
+220-You are user number 7 of 1000 allowed.
+220-Local time is now 13:08. Server port: 21.
+220-Only anonymous FTP is allowed here
+220-IPv6 connections are also welcome on this server.
+220 You will be disconnected after 30 minutes of inactivity.
+Name (ftp.funet.fi:dani): ^[[A^[[A^[[A^[[B                dani
+230 Anonymous user logged in
+Remote system type is UNIX.
+Using binary mode to transfer files.
+ftp> cd po[10G[Kub/OS/plan9/doc
+250 OK. Current directory is /pub/OS/plan9/doc
+ftp> wget PL[12G[Klan-9.ps.Z[21G[K[20G[K[19G[K[18G[K[17G[K[16G[K[15G[K[14G[K[13G[K[12G[K[11G[K[10G[9G[K[8G[K[7G[K[6G[Kls
+229 Extended Passive mode OK (|||35494|)
+150 Accepted data connection
+-rw-rw-r--    1 204        999             43318 Aug 24  1990 Plan-9.ps.Z
+lrwxrwxrwx    1 0          101                11 Feb 25  2010 early-papers -> plan-9-docs
+drwxrwxr-x    2 204        999              4096 Aug 11  1999 plan-9-docs
+-rw-r--r--    1 257        999             44103 May 23  1991 plan-9.ps.Z
+lrwxrwxrwx    1 0          101                11 Feb 25  2010 plan9doc -> plan-9-docs
+drwxr-xr-x    2 8129       999              4096 Aug 11  1999 plan9man
+lrwxrwxrwx    1 0          101                 8 Feb 25  2010 programmers-man -> plan9man
+226-Options: -l 
+226 7 matches total
+ftp> wget [6Gls[K[6Gwget Plan-9.ps.Z
+?Invalid command.
+ftp> ssh [9G[8G[K[7G[K[6G[K[6Gwget Plan-9.ps.Z[6G[Pg
+local: Plan-9.ps.Z remote: Plan-9.ps.Z
+229 Extended Passive mode OK (|||38383|)
+150-Accepted data connection
+150 42.3 kbytes to download
+  0% |                                                                           |     0        0.00 KiB/s    --:-- ETA100% |***************************************************************************| 43318      315.09 KiB/s    00:00 ETA
+226-File successfully transferred
+226 0.000 seconds (measured here), 158.24 Mbytes per second
+43318 bytes received in 00:00 (314.17 KiB/s)
+ftp> exit'[10G[K
+221-Goodbye. You uploaded 0 and downloaded 43 kbytes.
+221 Logout.
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ ls
+[?2004l[0m[01;31mPlan-9.ps.Z[0m  typescript
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ uncompress Pls[Kuncompress Plan-9.ps.Z [K
+[?2004l[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ ls
+[?2004lPlan-9.ps  typescript
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ ssh -T ConduracheDAn[K[Kaniel@github.com
+[?2004lThe authenticity of host 'github.com (140.82.121.3)' can't be established.
+ED25519 key fingerprint is SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU.
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? y
+Please type 'yes', 'no' or the fingerprint: teas    yes
+Warning: Permanently added 'github.com' (ED25519) to the list of known hosts.
+ConduracheDaniel@github.com: Permission denied (publickey).
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ ssh -t ed25519
+[?2004lssh: Could not resolve hostname ed25519: Temporary failure in name resolution
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ ssh -t ed25519T ConduracheDaniel@github.com
+[?2004lConduracheDaniel@github.com: Permission denied (publickey).
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [K]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ ssh [K-keygen -t ed25519 -C[Kc[KC "condurachedaniel.7@g mail.com"
+[?2004lGenerating public/private ed25519 key pair.
+Enter file in which to save the key (/home/dani/.ssh/id_ed25519): /h	ome/dani^[[6~^[[D            /itbi
+Enter passphrase (empty for no passphrase): 
+Enter same passphrase again: 
+Saving key "/home/d/itbi" failed: No such file or directory
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ cd ..
+[?2004l[?2004h]0;dani@GICUlaptop: ~/itbi/lab[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab[00m$ cd..[K[K ..
+[?2004l[?2004h]0;dani@GICUlaptop: ~/itbi[01;32mdani@GICUlaptop[00m:[01;34m~/itbi[00m$ cd ..
+[?2004l[?2004h]0;dani@GICUlaptop: ~[01;32mdani@GICUlaptop[00m:[01;34m~[00m$ ls
+[?2004l[0m[01;34mbin[0m  [01;34metc[0m  [01;34meth[0m  [01;34mitbi[0m  [01;34mlaborator_asc[0m  [01;34msnap[0m  typescript
+[?2004h]0;dani@GICUlaptop: ~[01;32mdani@GICUlaptop[00m:[01;34m~[00m$ cd itbi/
+[?2004l[?2004h]0;dani@GICUlaptop: ~/itbi[01;32mdani@GICUlaptop[00m:[01;34m~/itbi[00m$ touch itbi.pub
+[?2004l[?2004h]0;dani@GICUlaptop: ~/itbi[01;32mdani@GICUlaptop[00m:[01;34m~/itbi[00m$ pwd
+[?2004l/home/dani/itbi
+[?2004h]0;dani@GICUlaptop: ~/itbi[01;32mdani@GICUlaptop[00m:[01;34m~/itbi[00m$ ls
+[?2004l[0m[01;34mcurs[0m  f1.txt  itbi.pub  [01;34mlab[0m  [01;34morig[0m  [01;34mplan[0m
+[?2004h]0;dani@GICUlaptop: ~/itbi[01;32mdani@GICUlaptop[00m:[01;34m~/itbi[00m$ lspwdtouch itbi.pub[6Pcd itbi/ls[Kcd ..ssh-keygen -t ed25519 -C "condurachedaniel.7@gmail.com"
+[?2004lGenerating public/private ed25519 key pair.
+Enter file in which to save the key (/home/dani/.ssh/id_ed25519): ^[[A^[[A        /home/dani/itbi
+/home/dani/itbi already exists.
+Overwrite (y/n)? y
+Enter passphrase (empty for no passphrase): 
+Enter same passphrase again: 
+Saving key "/home/dani/itbi" failed: Is a directory
+[?2004h]0;dani@GICUlaptop: ~/itbi[01;32mdani@GICUlaptop[00m:[01;34m~/itbi[00m$ ssh-keygen -t ed25519 -C "condurachedaniel.7@gmail.com"
+[?2004lGenerating public/private ed25519 key pair.
+Enter file in which to save the key (/home/dani/.ssh/id_ed25519): ^[[A    /home/dani/itbi. /itbu i.pub
+/home/dani/itbi/itbi.pub already exists.
+Overwrite (y/n)? y
+Enter passphrase (empty for no passphrase): 
+Enter same passphrase again: 
+Your identification has been saved in /home/dani/itbi/itbi.pub
+Your public key has been saved in /home/dani/itbi/itbi.pub.pub
+The key fingerprint is:
+SHA256:5Nzu+PsKBN9AI4dsGiEYbtrZVJQk8wBDPZhUBv10Chs condurachedaniel.7@gmail.com
+The key's randomart image is:
++--[ED25519 256]--+
+|.=BOB==o+        |
+|o o+E**+..       |
+| o  .@ooo        |
+|o. +o o* +       |
+|. o .   S o      |
+|       . .       |
+|        . .      |
+|         +       |
+|        ..=+.    |
++----[SHA256]-----+
+[?2004h]0;dani@GICUlaptop: ~/itbi[01;32mdani@GICUlaptop[00m:[01;34m~/itbi[00m$ clone "[7mhttps://github.com/ConduracheDaniel/hosts[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Chttps://github.com/ConduracheDaniel/hosts'[K'[K"
+[?2004lCommand 'clone' not found, did you mean:
+  command 'rclone' from snap rclone (1.71.2)
+  command 'rclone' from deb rclone (1.60.1+dfsg-3ubuntu0.24.04.4)
+See 'snap info <snapname>' for additional versions.
+[?2004h]0;dani@GICUlaptop: ~/itbi[01;32mdani@GICUlaptop[00m:[01;34m~/itbi[00m$ clone "https://github.com/ConduracheDaniel/hosts"[1@g[1@itclone "https://github.com/ConduracheDaniel/hosts" [A]0;dani@GICUlaptop: ~/itbi[01;32mdani@GICUlaptop[00m:[01;34m~/itbi[00m$ [C[C[C clone "https://github.com/ConduracheDaniel/hosts"[A]0;dani@GICUlaptop: ~/itbi[01;32mdani@GICUlaptop[00m:[01;34m~/itbi[00m$ [C[C[C[C
+
+[?2004lCloning into 'hosts'...
+warning: You appear to have cloned an empty repository.
+[?2004h]0;dani@GICUlaptop: ~/itbi[01;32mdani@GICUlaptop[00m:[01;34m~/itbi[00m$ pwd
+[?2004l/home/dani/itbi
+[?2004h]0;dani@GICUlaptop: ~/itbi[01;32mdani@GICUlaptop[00m:[01;34m~/itbi[00m$ git commit [7m/home/dani/itbi[27m/home/dani/itbi/6/[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[Kinit
+[?2004l[33mhint: Using 'master' as the name for the initial branch. This default branch name[m
+[33mhint: is subject to change. To configure the initial branch name to use in all[m
+[33mhint: of your new repositories, which will suppress this warning, call:[m
+[33mhint: [m
+[33mhint: 	git config --global init.defaultBranch <name>[m
+[33mhint: [m
+[33mhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and[m
+[33mhint: 'development'. The just-created branch can be renamed via this command:[m
+[33mhint: [m
+[33mhint: 	git branch -m <name>[m
+Initialized empty Git repository in /home/dani/itbi/.git/
+[?2004h]0;dani@GICUlaptop: ~/itbi[01;32mdani@GICUlaptop[00m:[01;34m~/itbi[00m$ cpy git init[5Ppwdgit clone "https://github.com/ConduracheDaniel/hosts"[A]0;dani@GICUlaptop: ~/itbi[01;32mdani@GICUlaptop[00m:[01;34m~/itbi[00m$ pwd[K
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit init[5Ppwd[K[K[Kcpy[K hosts/[K[K[K[K[K[Kdani/it[K[K[K[K[K[K[Khome/i=d[K[K[Kdani.[K/itbi/da[K[Kgit clone "https://github.com/ConduracheDaniel/hosts"[A]0;dani@GICUlaptop: ~/itbi[01;32mdani@GICUlaptop[00m:[01;34m~/itbi[00m$ [34Pcp home/dani/itbi/
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[10Pgit initcp home/dani/itbi/[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[Kcpy [K[K git clone "https://github.com/ConduracheDaniel/hosts"[A]0;dani@GICUlaptop: ~/itbi[01;32mdani@GICUlaptop[00m:[01;34m~/itbi[00m$ [3Pclone "https://github.com/ConduracheDaniel/hosts"
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cssh-keygen -t ed25519 -C "condurachedaniel.7@gmail.com"[A]0;dani@GICUlaptop: ~/itbi[01;32mdani@GICUlaptop[00m:[01;34m~/itbi[00m$ ls[K
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cpwdtouch itbi.pub[6Pcd itbi/ls[Kcd ..ssh-keygen -t ed25519 -C "condurachedaniel.7@gmail.com"[A]0;dani@GICUlaptop: ~/itbi[01;32mdani@GICUlaptop[00m:[01;34m~/itbi[00m$ [C[C[C[18P -T ConduracheDaniel@github.com
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C-keygen -t ed25519 -C "condurachedaniel.7@gmail.com"[A]0;dani@GICUlaptop: ~/itbi[01;32mdani@GICUlaptop[00m:[01;34m~/itbi[00m$ cd ..[K
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[3Plscd itbi/touch itbi.pub[6Pcd itbi/ls[Kcd itbi/touch itbi.pubpwd[K[1Plsssh-keygen -t ed25519 -C "condurachedaniel.7@gmail.com"[A]0;dani@GICUlaptop: ~/itbi[01;32mdani@GICUlaptop[00m:[01;34m~/itbi[00m$ [3Pclone "https://github.com/ConduracheDaniel/hosts"
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit clone "https://github.com/ConduracheDaniel/hosts"[A]0;dani@GICUlaptop: ~/itbi[01;32mdani@GICUlaptop[00m:[01;34m~/itbi[00m$ cp [K
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit init[5Pcp /hoe[Kme/dani/itbi/6/P[Kverify [K-Ip[KP.ssh
+[?2004lcp: missing destination file operand after '/home/dani/itbi/6/verify-IP.ssh'
+Try 'cp --help' for more information.
+[?2004h]0;dani@GICUlaptop: ~/itbi[01;32mdani@GICUlaptop[00m:[01;34m~/itbi[00m$ cp /home/dani/itbi/6/verify-IP.sshy /home/dani/itbi/6/verify-IP.ssh[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C
+[?2004lCommand 'cpy' not found, did you mean:
+  command 'opy' from snap opy (latest)
+  command 'cpm' from deb cpm (0.32-1.5)
+  command 'cp' from deb coreutils (9.4-3ubuntu6.1)
+  command 'cpu' from deb cpu (1.4.3-13build2)
+  command 'py' from deb pythonpy (0.4.11b-3.1)
+  command 'cpr' from deb node-cpr (3.0.1-4)
+  command 'cpp' from deb cpp (4:13.2.0-2ubuntu1)
+  command 'mpy' from deb yorick-mpy-mpich2 (2.2.04+dfsg1-12)
+  command 'mpy' from deb yorick-mpy-openmpi (2.2.04+dfsg1-12)
+  command 'cph' from deb conda-package-handling (2.2.0-2)
+See 'snap info <snapname>' for additional versions.
+[?2004h]0;dani@GICUlaptop: ~/itbi[01;32mdani@GICUlaptop[00m:[01;34m~/itbi[00m$ ls
+[?2004l[0m[01;34mcurs[0m  f1.txt  [01;34mhosts[0m  itbi.pub  itbi.pub.pub  [01;34mlab[0m  [01;34morig[0m  [01;34mplan[0m
+[?2004h]0;dani@GICUlaptop: ~/itbi[01;32mdani@GICUlaptop[00m:[01;34m~/itbi[00m$ lscpy /home/dani/itbi/6/verify-IP.ssh[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[1P /home/dani/itbi/6/verify-IP.sshl6/verify-IP.ssha6/verify-IP.sshb6/verify-IP.ssh/6/verify-IP.ssh
+[?2004lcp: missing destination file operand after '/home/dani/itbi/lab/6/verify-IP.ssh'
+Try 'cp --help' for more information.
+[?2004h]0;dani@GICUlaptop: ~/itbi[01;32mdani@GICUlaptop[00m:[01;34m~/itbi[00m$ wsl^C[?2004l[?2004h
+[?2004l
+s: command not found
+[?2004h]0;dani@GICUlaptop: ~/itbi[01;32mdani@GICUlaptop[00m:[01;34m~/itbi[00m$ ls
+[?2004l[0m[01;34mcurs[0m  f1.txt  [01;34mhosts[0m  itbi.pub  itbi.pub.pub  [01;34mlab[0m  [01;34morig[0m  [01;34mplan[0m
+[?2004h]0;dani@GICUlaptop: ~/itbi[01;32mdani@GICUlaptop[00m:[01;34m~/itbi[00m$ cd
+[?2004l[?2004h]0;dani@GICUlaptop: ~[01;32mdani@GICUlaptop[00m:[01;34m~[00m$ cd lab
+[?2004lbash: cd: lab: No such file or directory
+[?2004h]0;dani@GICUlaptop: ~[01;32mdani@GICUlaptop[00m:[01;34m~[00m$ cd[K[Kls
+[?2004l[0m[01;34mbin[0m  [01;34metc[0m  [01;34meth[0m  [01;34mitbi[0m  [01;34mlaborator_asc[0m  [01;34msnap[0m  typescript
+[?2004h]0;dani@GICUlaptop: ~[01;32mdani@GICUlaptop[00m:[01;34m~[00m$ cd itbi/
+[?2004l[?2004h]0;dani@GICUlaptop: ~/itbi[01;32mdani@GICUlaptop[00m:[01;34m~/itbi[00m$ ls
+[?2004l[0m[01;34mcurs[0m  f1.txt  [01;34mhosts[0m  itbi.pub  itbi.pub.pub  [01;34mlab[0m  [01;34morig[0m  [01;34mplan[0m
+[?2004h]0;dani@GICUlaptop: ~/itbi[01;32mdani@GICUlaptop[00m:[01;34m~/itbi[00m$ cd lab/6
+[?2004l[?2004h]0;dani@GICUlaptop: ~/itbi/lab/6[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/6[00m$ ls
+[?2004ltypescript  verify-IP  [0m[01;32mverify-IP.sh[0m
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/6[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/6[00m$ lscd lab/6ls[Kcd itbi/ls[Kcd itbi/ls[K[K[Kcd ..
+[?2004l[?2004h]0;dani@GICUlaptop: ~/itbi/lab[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab[00m$ cd 7
+[?2004l[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ ls
+[?2004lPlan-9.ps  typescript
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ cc[Kp /home/dani/itbi/lab/6/verify-IP.ssh[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cls[Kcd 7..[3Plscd lab/6ls[Kcd itbi/ls[Kcd lab[Kls[1Pscp /home/dani/itbi/lab/6/verify-IP.ssh[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cls[Kcp /home/dani/itbi/lab/6/verify-IP.ssh[C[1Ph
+[?2004lcp: missing destination file operand after '/home/dani/itbi/lab/6/verify-IP.sh'
+Try 'cp --help' for more information.
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ cp /home/dani/itbi/lab/6/verify-IP.sh /home/da ni/itbi/lab/7
+[?2004l[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ cp /home/dani/itbi/lab/6/verify-IP.sh /home/dani/itbi/lab/7[A]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [K
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit add verify_[K-Ip[K{[KP.sh
+[?2004l[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ git commit -m "dubla1"
+[?2004lAuthor identity unknown
+
+*** Please tell me who you are.
+
+Run
+
+  git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"
+
+to set your account's default identity.
+Omit --global to set the identity only in this repository.
+
+fatal: empty ident name (for <dani@GICUlaptop.localdomain>) not allowed
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ gir[Kt config --global user.email "condurachedane [A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[K
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ci el.7@gmail.com"
+[?2004l[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ git config --global user.c[Kname "dani:[K"
+[?2004l[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ git config --global user.name "dani"email "condurachedaniel.7@gmail.com"[A]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [C[C[C[C[C[C[24Pmmit -m "dubla1"
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C
+[?2004l[master (root-commit) 7b07e05] dubla1
+ 1 file changed, 26 insertions(+)
+ create mode 100755 lab/7/verify-IP.sh
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ touch git commit -m "dubla1"nfig --global user.name "dani"email "condurachedaniel.7@gmail.com"[A]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [C[C[C[C[C[C[24Pmmit -m "dubla1"
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[2Padd verify-IP.shcp /home/dani/itbi/lab/6/verify-IP.sh /home/dani/itbi/lab/7[A]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [26Pgit add verify-IP.sh
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[1Pverify-IP.sh[1Pverify-IP.sh[1Pverify-IP.sh[1Pverify-IP.sh[1Pverify-IP.sh[1Pverify-IP.sh[1Pverify-IP.sh[1Pverify-IP.shtverify-IP.shoverify-IP.shuverify-IP.shcverify-IP.shhverify-IP.sh verify-IP.sh[C[C[C[C[C[C[C[C[C-.shv.sh2.sh
+[?2004l[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ chmod +x verify_IP[K[K[K-IP-v2.sh
+[?2004l[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ git add chmod +x verify-IP-v2.sh[1Pverify-IP-v2.sh[1Pverify-IP-v2.sh[1Pverify-IP-v2.sh[1Pverify-IP-v2.sh[1Pverify-IP-v2.sh[1Pverify-IP-v2.sh[1Pverify-IP-v2.sh[1Pverify-IP-v2.sh[1Pverify-IP-v2.shgverify-IP-v2.shiverify-IP-v2.shtverify-IP-v2.sh verify-IP-v2.shaverify-IP-v2.shdverify-IP-v2.shdverify-IP-v2.sh verify-IP-v2.sh
+[?2004l[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ git commit -m "verify_ip [K[K[KIp [K[KP modificat"
+[?2004l[master d77c253] verify_IP modificat
+ 1 file changed, 23 insertions(+)
+ create mode 100755 lab/7/verify-IP-v2.sh
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ git remote add origin [7mhttps://github.com/Condu[27m[7mr[27m[7macheDaniel/hosts[27m[A]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Chttps://github.com/ConduracheDaniel/hosts
+[?2004l[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ git push - u origin master[K[K[K[K[Kain
+[?2004lerror: src refspec u does not match any
+error: src refspec origin does not match any
+error: src refspec main does not match any
+[31merror: failed to push some refs to '-'
+[m[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ git push - u origin main[1P
+[?2004lerror: src refspec main does not match any
+[31merror: failed to push some refs to 'https://github.com/ConduracheDaniel/hosts'
+[m[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ git push -u origin main[K[Kster
+[?2004lUsername for 'https://github.com': dani
+Password for 'https://dani@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/ConduracheDaniel/hosts/'
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ git push -u origin master
+[?2004lUsername for 'https://github.com': dani
+Password for 'https://dani@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/ConduracheDaniel/hosts/'
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ git push -u origin master[2Pinster
+[?2004lUsername for 'https://github.com': gicu287
+Password for 'https://gicu287@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/ConduracheDaniel/hosts/'
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ git push -u origin master[2Pinster
+[?2004lUsername for 'https://github.com': dan   ConduracheDaniel
+Password for 'https://ConduracheDaniel@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/ConduracheDaniel/hosts/'
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ git push -u origin master
+[?2004lUsername for 'https://github.com': ^[[A^[[A        ConduracheF Fa  DA=  aniel. 
+Password for 'https://ConduracheDaniel@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/ConduracheDaniel/hosts/'
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ git push -u origin master[2Pin
+[?2004lerror: src refspec main does not match any
+[31merror: failed to push some refs to 'https://github.com/ConduracheDaniel/hosts'
+[m[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ ls
+[?2004lPlan-9.ps  typescript  [0m[01;32mverify-IP-v2.sh[0m  [01;32mverify-IP.sh[0m
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ cd ..
+[?2004l[?2004h]0;dani@GICUlaptop: ~/itbi/lab[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab[00m$ ls
+[?2004l[0m[01;34m2[0m  [01;34m3[0m  [01;34m4[0m  [01;34m5[0m  [01;34m6[0m  [01;34m7[0m
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab[00m$ cd ..
+[?2004l[?2004h]0;dani@GICUlaptop: ~/itbi[01;32mdani@GICUlaptop[00m:[01;34m~/itbi[00m$ ls
+[?2004l[0m[01;34mcurs[0m  f1.txt  [01;34mhosts[0m  itbi.pub  itbi.pub.pub  [01;34mlab[0m  [01;34morig[0m  [01;34mplan[0m
+[?2004h]0;dani@GICUlaptop: ~/itbi[01;32mdani@GICUlaptop[00m:[01;34m~/itbi[00m$ cdp[K[Kp itbi.pub.pub lab/7
+[?2004l[?2004h]0;dani@GICUlaptop: ~/itbi[01;32mdani@GICUlaptop[00m:[01;34m~/itbi[00m$ cd lab/
+[?2004l[?2004h]0;dani@GICUlaptop: ~/itbi/lab[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab[00m$ cd[K[Kls
+[?2004l[0m[01;34m2[0m  [01;34m3[0m  [01;34m4[0m  [01;34m5[0m  [01;34m6[0m  [01;34m7[0m
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab[00m$ cd 7
+[?2004l[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ cd 7[2Plscd lab/p itbi.pub.pub lab/7ls[Kcd ..[3Plscd ..[3Plsgit push -u origin main
+[?2004lerror: src refspec main does not match any
+[31merror: failed to push some refs to 'https://github.com/ConduracheDaniel/hosts'
+[m[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ git push -u origin maincd 7[Kgit push -u origin main[K[Kster
+[?2004lUsername for 'https://github.com': COn  onduracheDA=a   aniel
+Password for 'https://ConduracheDaniel@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/ConduracheDaniel/hosts/'
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ git push -u origin master
+[?2004lUsername for 'https://github.com': ConduracheFA  Dab=  niel
+Password for 'https://ConduracheDaniel@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/ConduracheDaniel/hosts/'
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [7mgit remote set-url origin git@github.com:Condu[27m[7mr[27m[7macheDaniel/hosts.git[27m[A]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ git remote set-url origin git@github.com:ConduracheDaniel/hosts.git
+[?2004l[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ git remote -v
+[?2004lorigin	git@github.com:ConduracheDaniel/hosts.git (fetch)
+origin	git@github.com:ConduracheDaniel/hosts.git (push)
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ ssh _[K-T git@gitb[Khub.com
+[?2004lgit@github.com: Permission denied (publickey).
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ ssh -T git@github.com[Kssh -T git@github.com
+[?2004lgit@github.com: Permission denied (publickey).
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [7mls -l ~/.ssh[27mls -l ~/.ssh
+[?2004ltotal 8
+-rw------- 1 dani dani 1120 Nov 26 12:19 known_hosts
+-rw-r--r-- 1 dani dani  142 Nov 13 22:43 [0m[00;90mknown_hosts.old[0m
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ ls -l ~/.sshssh -T git@github.com[8Pgit remote -vset-url origin git@github.com:ConduracheDaniel/hosts.git[A]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [C[C[C[C[21Ppush -u origin master
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C
+[?2004lgit@github.com: Permission denied (publickey).
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ mkdir -p ~/.ssh
+[?2004l[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ mv /home/dani/itbi/lab/7/id_ed25519.pub [K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K ~/.ssh/id_[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[Kls
+[?2004lPlan-9.ps  id_ed25519.pub  typescript  [0m[01;32mverify-IP-v2.sh[0m  [01;32mverify-IP.sh[0m
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [7mmv ~/itbi/lab/7/id_ed25519 ~/.ssh/id_ed25519[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cmv ~/itbi/lab/7/id_ed25519 ~/.ssh/id_ed25519
+[?2004lmv: cannot stat '/home/dani/itbi/lab/7/id_ed25519': No such file or directory
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [7mmv ~/itbi/lab/7/id_ed25519.pub ~/.ssh/id_ed255[27m[7m1[27m[7m9.pub[27m[A]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ mv ~/itbi/lab/7/id_ed25519.pub ~/.ssh/id_ed25519.pub
+[?2004l[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [7mchmod 600 ~/.ssh/id_ed25519[27mchmod 600 ~/.ssh/id_ed25519
+[?2004lchmod: cannot access '/home/dani/.ssh/id_ed25519': No such file or directory
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [7mssh-keygen -t ed25519 -C "condurachedaniel.7@g[27m[7mm[27m[7mail.com"[27m[A]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ ssh-keygen -t ed25519 -C "condurachedaniel.7@gmail.com"
+[?2004lGenerating public/private ed25519 key pair.
+Enter file in which to save the key (/home/dani/.ssh/id_ed25519): ~/.ssh/id_ed25519
+Enter passphrase (empty for no passphrase): 
+Enter same passphrase again: 
+Saving key "~/.ssh/id_ed25519" failed: No such file or directory
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ eval "$(ssh-agent -s"[K)"
+[?2004lAgent pid 3264
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [7mcat ~/.ssh/id_ed25519.pub[27mcat ~/.ssh/id_ed25519.pub
+[?2004lssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIhhNjfaGy66q98pFGYP4wawUNGOLGNnyPPpkPHtxggs condurachedaniel.7@gmail.com
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [7mssh -T git@github.com[27mssh -T git@github.com
+[?2004lgit@github.com: Permission denied (publickey).
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ ls
+[?2004lPlan-9.ps  typescript  [0m[01;32mverify-IP-v2.sh[0m  [01;32mverify-IP.sh[0m
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [7mmkdir -p ~/.ssh[27mmkdir -p ~/.ssh
+[?2004l[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ la
+[?2004lPlan-9.ps  typescript  [0m[01;32mverify-IP-v2.sh[0m  [01;32mverify-IP.sh[0m
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [7mchmod 700 ~/.ssh[27mchmod 700 ~/.ssh
+[?2004l[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [7mssh-keygen -t ed25519 -C "condurachedaniel.7@g[27m[7mm[27m[7mail.com" -f ~/.ssh/id_ed25519[27m[Assh-keygen -t ed25519 -C "condurachedaniel.7@gmail.com" -f ~/.ssh/id_ed25519
+[?2004lGenerating public/private ed25519 key pair.
+Enter passphrase (empty for no passphrase): 
+Enter same passphrase again: 
+Your identification has been saved in /home/dani/.ssh/id_ed25519
+Your public key has been saved in /home/dani/.ssh/id_ed25519.pub
+The key fingerprint is:
+SHA256:UdDYMd0033UWIyv5I2cyDHPSwyNQsyi/r8s5fJ0090A condurachedaniel.7@gmail.com
+The key's randomart image is:
++--[ED25519 256]--+
+|       .oB+o +oo=|
+|        +.B.o ++=|
+|     . ..* O .  o|
+|      o  .B =E   |
+|       .S  =.=   |
+|        .  o*o.  |
+|      ..  o + o  |
+|      .oo. o   . |
+|       ==.       |
++----[SHA256]-----+
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ ssh -T git@github.com
+[?2004lgit@github.com: Permission denied (publickey).
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [7meval "$(ssh-agent -s)"[27meval "$(ssh-agent -s)"
+[?2004lAgent pid 3341
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [7mssh-add ~/.ssh/id_ed25519[27mssh-add ~/.ssh/id_ed25519
+[?2004lIdentity added: /home/dani/.ssh/id_ed25519 (condurachedaniel.7@gmail.com)
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [7mcat ~/.ssh/id_ed25519.pub[27mcat ~/.ssh/id_ed25519.pub
+[?2004lssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINvTiiiki+MuPi5AYNrxoO2ceeIIuU/YvcJkA167fT+7 condurachedaniel.7@gmail.com
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ cat ~/.ssh/id_ed25519.pubssh-add ~/.ssh/id_ed25519[3Peval "$(ssh-agent -s)"[1Pssh -T git@github.com
+[?2004lgit@github.com: Permission denied (publickey).
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [7mgit push -u origin master[27mgit push -u origin master
+[?2004lgit@github.com: Permission denied (publickey).
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ git push -u origin master[4Pssh -T git@github.comcat ~/.ssh/id_ed25519.pubssh-add ~/.ssh/id_ed25519[3Peval "$(ssh-agent -s)"[1Pssh -T git@github.com-keygen -t ed25519 -C "condurachedaniel.7@gmail.com" -f ~/.ssh/id_ed25519[A[30Pchmod 700 ~/.ssh
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cla[Kmkdir -p ~/.sshls[Kssh -T git@github.comcat ~/.ssh/id_ed25519.pub[3Peval "$(ssh-agent -s)"ssh-keygen -t ed25519 -C "condurachedaniel.7@gmail.com"[A]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [19Pchmod 600 ~/.ssh/id_ed25519
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cmv ~/itbi/lab/7/id_ed25519.pub ~/.ssh/id_ed25519.pub[A]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[2P ~/.ssh/id_ed25519
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cls[Kmkdir -p ~/.sshgit push -u origin master[13Pls -l ~/.sshssh -T git@github.com[8Pgit remote -vset-url origin git@github.com:ConduracheDaniel/hosts.git[A]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [C[C[C[C[21Ppush -u origin master
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[2Pincd 7[K[2Plscd lab/p itbi.pub.pub lab/7ls[Kcd ..[3Plscd ..[3Plsgit push -u origin mainster[2Pin[1@ [C[C[C[C[C[C[C[C[C[C[C[C[Cremote add origin https://github.com/ConduracheDaniel/hosts[A]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [C[C[C[C[11Pcommit -m "verify_IP modificat"
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[12Padd verify-IP-v2.sh[1@chmod +x[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[3Ptouch[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit commit -m "dubla1"nfig --global user.name "dani"[14Pmmit -m "dubla1"[1Ptouch verify-IP-v2.sh[3@chmod +x[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[3Ptouch[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit commit -m "dubla1"nfig --global user.name "dani"[14Pmmit -m "dubla1"nfig --global user.name "dani"email "condurachedaniel.7@gmail.com"
+[?2004l[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ git config --global user.email "condurachedaniel.7@gmail.com"[A]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [K
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit config --global user.email "condurachedaniel.7@gmail.com"[A]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [C[C[C[C[21Ppush -u origin master
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[4Pssh -T git@github.comcat ~/.ssh/id_ed25519.pubssh-add ~/.ssh/id_ed25519[3Peval "$(ssh-agent -s)"[1Pssh -T git@github.com-keygen -t ed25519 -C "condurachedaniel.7@gmail.com" -f ~/.ssh/id_ed25519[A[30Pchmod 700 ~/.ssh
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cla[Kmkdir -p ~/.sshls[Kssh -T git@github.comcat ~/.ssh/id_ed25519.pub[3Peval "$(ssh-agent -s)"ssh-keygen -t ed25519 -C "condurachedaniel.7@gmail.com"[A]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [19Pchmod 600 ~/.ssh/id_ed25519
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cmv ~/itbi/lab/7/id_ed25519.pub ~/.ssh/id_ed25519.pub[A]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[2P ~/.ssh/id_ed25519
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cls[Kmkdir -p ~/.sshgit push -u origin master[13Pls -l ~/.sshssh -T git@github.com[8Pgit remote -vset-url origin git@github.com:ConduracheDaniel/hosts.git[A]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [C[C[C[C[21Ppush -u origin master
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[2Pincd 7[K[2Plscd lab/p itbi.pub.pub lab/7ls[Kcd ..[3Plscd ..[3Plsgit push -u origin mainster[2Pin[1@ [C[C[C[C[C[C[C[C[C[C[C[C[Cremote add origin https://github.com/ConduracheDaniel/hosts[A]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [C[C[C[C[11Pcommit -m "verify_IP modificat"
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[12Padd verify-IP-v2.sh[1@chmod +x[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[3Ptouch[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit commit -m "dubla1"nfig --global user.name "dani"email "condurachedaniel.7@gmail.com"[A]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [C[C[C[C[C[C[24Pmmit -m "dubla1"
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cnfig --global user.email "condurachedaniel.7@gmail.com"[A]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ [C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[10Pname "dani"
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C
+[?2004l[?2004h]0;dani@GICUlaptop: ~/itbi/lab/7[01;32mdani@GICUlaptop[00m:[01;34m~/itbi/lab/7[00m$ git op[K[Kpp[Kush [K[K[K[K[K[K[K[K[Kgit init
+[?2004l[33mhint: Using 'master' as the name for the initial branch. This default branch name[m
+[33mhint: is subject to change. To configure the initial branch name to use in all[m
+[33mhint: of your new repositories, which will suppress this warning, call:[m
+[33mhint: [m
+[33mhint: 	git config --global init.defaultBranch <name>[m
+[33mh

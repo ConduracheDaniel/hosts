@@ -1,0 +1,7320 @@
+%!PS-Adobe-1.0
+%%Creator: sequoia:darrell (& Long)
+%%Title: stdin (ditroff)
+%%CreationDate: Wed Aug  1 14:11:44 1990
+%%EndComments
+% Start of psdit.pro -- prolog for ditroff translator
+% Copyright (c) 1985,1987 Adobe Systems Incorporated. All Rights Reserved. 
+% GOVERNMENT END USERS: See Notice file in TranScript library directory
+% -- probably /usr/lib/ps/Notice
+% RCS: $Header: psdit.pro,v 2.2 87/11/17 16:40:42 byron Rel $
+/$DITroff 140 dict def $DITroff begin
+/fontnum 1 def /fontsize 10 def /fontheight 10 def /fontslant 0 def
+/xi {0 72 11 mul translate 72 resolution div dup neg scale 0 0 moveto
+  /fontnum 1 def /fontsize 10 def /fontheight 10 def /fontslant 0 def F
+  /pagesave save def}def
+/PB{save /psv exch def currentpoint translate
+  resolution 72 div dup neg scale 0 0 moveto}def
+/PE{psv restore}def
+/m1 matrix def /m2 matrix def /m3 matrix def /oldmat matrix def
+/tan{dup sin exch cos div}bind def
+/point{resolution 72 div mul}bind def
+/dround	{transform round exch round exch itransform}bind def
+/xT{/devname exch def}def
+/xr{/mh exch def /my exch def /resolution exch def}def
+/xp{}def
+/xs{docsave restore end}def
+/xt{}def
+/xf{/fontname exch def /slotno exch def fontnames slotno get fontname eq not
+ {fonts slotno fontname findfont put fontnames slotno fontname put}if}def
+/xH{/fontheight exch def F}bind def
+/xS{/fontslant exch def F}bind def
+/s{/fontsize exch def /fontheight fontsize def F}bind def
+/f{/fontnum exch def F}bind def
+/F{fontheight 0 le {/fontheight fontsize def}if
+   fonts fontnum get fontsize point 0 0 fontheight point neg 0 0 m1 astore
+   fontslant 0 ne{1 0 fontslant tan 1 0 0 m2 astore m3 concatmatrix}if
+   makefont setfont .04 fontsize point mul 0 dround pop setlinewidth}bind def
+/X{exch currentpoint exch pop moveto show}bind def
+/N{3 1 roll moveto show}bind def
+/Y{exch currentpoint pop exch moveto show}bind def
+/S /show load def
+/ditpush{}def/ditpop{}def
+/AX{3 -1 roll currentpoint exch pop moveto 0 exch ashow}bind def
+/AN{4 2 roll moveto 0 exch ashow}bind def
+/AY{3 -1 roll currentpoint pop exch moveto 0 exch ashow}bind def
+/AS{0 exch ashow}bind def
+/MX{currentpoint exch pop moveto}bind def
+/MY{currentpoint pop exch moveto}bind def
+/MXY /moveto load def
+/cb{pop}def	% action on unknown char -- nothing for now
+/n{}def/w{}def
+/p{pop showpage pagesave restore /pagesave save def}def
+/abspoint{currentpoint exch pop add exch currentpoint pop add exch}def
+/dstroke{currentpoint stroke moveto}bind def
+/Dl{2 copy gsave rlineto stroke grestore rmoveto}bind def
+/arcellipse{oldmat currentmatrix pop
+ currentpoint translate 1 diamv diamh div scale /rad diamh 2 div def
+ rad 0 rad -180 180 arc oldmat setmatrix}def
+/Dc{gsave dup /diamv exch def /diamh exch def arcellipse dstroke 
+    grestore diamh 0 rmoveto}def
+/De{gsave /diamv exch def /diamh exch def arcellipse dstroke
+    grestore diamh 0 rmoveto}def
+/Da{currentpoint /by exch def /bx exch def /fy exch def /fx exch def
+   /cy exch def /cx exch def /rad cx cx mul cy cy mul add sqrt def
+   /ang1 cy neg cx neg atan def /ang2 fy fx atan def cx bx add cy by add
+   2 copy rad ang1 ang2 arcn stroke exch fx add exch fy add moveto}def
+/Barray 200 array def % 200 values in a wiggle
+/D~{mark}def
+/D~~{counttomark Barray exch 0 exch getinterval astore /Bcontrol exch def pop
+ /Blen Bcontrol length def Blen 4 ge Blen 2 mod 0 eq and
+ {Bcontrol 0 get Bcontrol 1 get abspoint /Ycont exch def /Xcont exch def
+  Bcontrol 0 2 copy get 2 mul put Bcontrol 1 2 copy get 2 mul put
+  Bcontrol Blen 2 sub 2 copy get 2 mul put
+  Bcontrol Blen 1 sub 2 copy get 2 mul put
+  /Ybi /Xbi currentpoint 3 1 roll def def 0 2 Blen 4 sub
+  {/i exch def
+   Bcontrol i get 3 div Bcontrol i 1 add get 3 div
+   Bcontrol i get 3 mul Bcontrol i 2 add get add 6 div
+   Bcontrol i 1 add get 3 mul Bcontrol i 3 add get add 6 div
+   /Xbi Xcont Bcontrol i 2 add get 2 div add def
+   /Ybi Ycont Bcontrol i 3 add get 2 div add def
+   /Xcont Xcont Bcontrol i 2 add get add def
+   /Ycont Ycont Bcontrol i 3 add get add def
+   Xbi currentpoint pop sub Ybi currentpoint exch pop sub rcurveto
+  }for dstroke}if}def
+end
+/ditstart{$DITroff begin
+ /nfonts 60 def			% NFONTS makedev/ditroff dependent!
+ /fonts[nfonts{0}repeat]def
+ /fontnames[nfonts{()}repeat]def
+/docsave save def
+}def
+
+% character outcalls
+/oc {/pswid exch def /cc exch def /name exch def
+   /ditwid pswid fontsize mul resolution mul 72000 div def
+   /ditsiz fontsize resolution mul 72 div def
+   ocprocs name known{ocprocs name get exec}{name cb}
+   ifelse}def
+/fractm [.65 0 0 .6 0 0] def
+/fraction
+ {/fden exch def /fnum exch def gsave /cf currentfont def
+  cf fractm makefont setfont 0 .3 dm 2 copy neg rmoveto
+  fnum show rmoveto currentfont cf setfont(\244)show setfont fden show 
+  grestore ditwid 0 rmoveto} def
+/oce {grestore ditwid 0 rmoveto}def
+/dm {ditsiz mul}def
+/ocprocs 50 dict def ocprocs begin
+(14){(1)(4)fraction}def
+(12){(1)(2)fraction}def
+(34){(3)(4)fraction}def
+(13){(1)(3)fraction}def
+(23){(2)(3)fraction}def
+(18){(1)(8)fraction}def
+(38){(3)(8)fraction}def
+(58){(5)(8)fraction}def
+(78){(7)(8)fraction}def
+(sr){gsave .05 dm .16 dm rmoveto(\326)show oce}def
+(is){gsave 0 .15 dm rmoveto(\362)show oce}def
+(->){gsave 0 .02 dm rmoveto(\256)show oce}def
+(<-){gsave 0 .02 dm rmoveto(\254)show oce}def
+(==){gsave 0 .05 dm rmoveto(\272)show oce}def
+end
+% DIThacks fonts for some special chars
+50 dict dup begin
+/FontType 3 def
+/FontName /DIThacks def
+/FontMatrix [.001 0.0 0.0 .001 0.0 0.0] def
+/FontBBox [-220 -280 900 900] def% a lie but ...
+/Encoding 256 array def
+0 1 255{Encoding exch /.notdef put}for
+Encoding
+ dup 8#040/space put %space
+ dup 8#110/rc put %right ceil
+ dup 8#111/lt put %left  top curl
+ dup 8#112/bv put %bold vert
+ dup 8#113/lk put %left  mid curl
+ dup 8#114/lb put %left  bot curl
+ dup 8#115/rt put %right top curl
+ dup 8#116/rk put %right mid curl
+ dup 8#117/rb put %right bot curl
+ dup 8#120/rf put %right floor
+ dup 8#121/lf put %left  floor
+ dup 8#122/lc put %left  ceil
+ dup 8#140/sq put %square
+ dup 8#141/bx put %box
+ dup 8#142/ci put %circle
+ dup 8#143/br put %box rule
+ dup 8#144/rn put %root extender
+ dup 8#145/vr put %vertical rule
+ dup 8#146/ob put %outline bullet
+ dup 8#147/bu put %bullet
+ dup 8#150/ru put %rule
+ dup 8#151/ul put %underline
+ pop
+/DITfd 100 dict def
+/BuildChar{0 begin
+ /cc exch def /fd exch def
+ /charname fd /Encoding get cc get def
+ /charwid fd /Metrics get charname get def
+ /charproc fd /CharProcs get charname get def
+ charwid 0 fd /FontBBox get aload pop setcachedevice
+ 40 setlinewidth
+ newpath 0 0 moveto gsave charproc grestore
+ end}def
+/BuildChar load 0 DITfd put
+%/UniqueID 5 def
+/CharProcs 50 dict def
+CharProcs begin
+/space{}def
+/.notdef{}def
+/ru{500 0 rls}def
+/rn{0 750 moveto 500 0 rls}def
+/vr{20 800 moveto 0 -770 rls}def
+/bv{20 800 moveto 0 -1000 rls}def
+/br{20 770 moveto 0 -1040 rls}def
+/ul{0 -250 moveto 500 0 rls}def
+/ob{200 250 rmoveto currentpoint newpath 200 0 360 arc closepath stroke}def
+/bu{200 250 rmoveto currentpoint newpath 200 0 360 arc closepath fill}def
+/sq{80 0 rmoveto currentpoint dround newpath moveto
+    640 0 rlineto 0 640 rlineto -640 0 rlineto closepath stroke}def
+/bx{80 0 rmoveto currentpoint dround newpath moveto
+    640 0 rlineto 0 640 rlineto -640 0 rlineto closepath fill}def
+/ci{355 333 rmoveto currentpoint newpath 333 0 360 arc
+    50 setlinewidth stroke}def
+
+/lt{20 -200 moveto 0 550 rlineto currx 800 2cx s4 add exch s4 a4p stroke}def
+/lb{20 800 moveto 0 -550 rlineto currx -200 2cx s4 add exch s4 a4p stroke}def
+/rt{20 -200 moveto 0 550 rlineto currx 800 2cx s4 sub exch s4 a4p stroke}def
+/rb{20 800 moveto 0 -500 rlineto currx -200 2cx s4 sub exch s4 a4p stroke}def
+/lk{20 800 moveto 20 300 -280 300 s4 arcto pop pop 1000 sub
+    currentpoint stroke moveto
+    20 300 4 2 roll s4 a4p 20 -200 lineto stroke}def
+/rk{20 800 moveto 20 300 320 300 s4 arcto pop pop 1000 sub
+    currentpoint stroke moveto
+    20 300 4 2 roll s4 a4p 20 -200 lineto stroke}def
+/lf{20 800 moveto 0 -1000 rlineto s4 0 rls}def
+/rf{20 800 moveto 0 -1000 rlineto s4 neg 0 rls}def
+/lc{20 -200 moveto 0 1000 rlineto s4 0 rls}def
+/rc{20 -200 moveto 0 1000 rlineto s4 neg 0 rls}def
+end
+
+/Metrics 50 dict def Metrics begin
+/.notdef 0 def
+/space 500 def
+/ru 500 def
+/br 0 def
+/lt 250 def
+/lb 250 def
+/rt 250 def
+/rb 250 def
+/lk 250 def
+/rk 250 def
+/rc 250 def
+/lc 250 def
+/rf 250 def
+/lf 250 def
+/bv 250 def
+/ob 350 def
+/bu 350 def
+/ci 750 def
+/bx 750 def
+/sq 750 def
+/rn 500 def
+/ul 500 def
+/vr 0 def
+end
+
+DITfd begin
+/s2 500 def /s4 250 def /s3 333 def
+/a4p{arcto pop pop pop pop}def
+/2cx{2 copy exch}def
+/rls{rlineto stroke}def
+/currx{currentpoint pop}def
+/dround{transform round exch round exch itransform} def
+end
+end
+/DIThacks exch definefont pop
+
+ditstart
+(psc)xT
+576 1 1 xr
+1(Times-Roman)xf 1 f
+2(Times-Italic)xf 2 f
+3(Times-Bold)xf 3 f
+4(Times-BoldItalic)xf 4 f
+5(Helvetica)xf 5 f
+6(Helvetica-Bold)xf 6 f
+7(Courier)xf 7 f
+8(Courier-Bold)xf 8 f
+9(Symbol)xf 9 f
+10(DIThacks)xf 10 f
+10 s
+1 f
+xi
+%%EndProlog
+
+%%Page: 1 1
+10 s 0 xH 0 xS 1 f
+8 s
+3 f
+12 s
+1834 984(Plan)N
+2045(9)X
+2117(from)X
+2344(Bell)X
+2529(Labs)X
+2 f
+10 s
+2137 1176(Rob)N
+2286(Pike)X
+2052 1272(Dave)N
+2242(Presotto)X
+2042 1368(Ken)N
+2191(Thompson)X
+2021 1464(Howard)N
+2303(Trickey)X
+2094 1800(ABSTRACT)N
+1 f
+1043 1992(Plan)N
+1224(9)X
+1303(is)X
+1395(a)X
+1470(distributed)X
+1851(computing)X
+2232(environment.)X
+2715(It)X
+2802(is)X
+2893(assembled)X
+3265(from)X
+3459(separate)X
+843 2088(machines)N
+1168(acting)X
+1386(as)X
+1475(CPU)X
+1651(servers,)X
+1920(\256le)X
+2043(servers,)X
+2312(and)X
+2449(terminals.)X
+2808(The)X
+2954(pieces)X
+3176(are)X
+3296(connected)X
+3643(by)X
+843 2184(a)N
+906(single)X
+1124(\256le-oriented)X
+1543(protocol)X
+1837(and)X
+1979(local)X
+2161(name)X
+2361(space)X
+2566(operations.)X
+2966(By)X
+3085(building)X
+3377(the)X
+3501(system)X
+843 2280(from)N
+1038(distinct,)X
+1331(specialised)X
+1721(components)X
+2146(rather)X
+2372(than)X
+2548(from)X
+2742(similar)X
+3002(general-purpose)X
+3558(com-)X
+843 2376(ponents,)N
+1139(Plan)X
+1308(9)X
+1375(achieves)X
+1679(levels)X
+1892(of)X
+1985(ef\256ciency,)X
+2348(security,)X
+2648(simplicity,)X
+3013(and)X
+3155(reliability)X
+3492(seldom)X
+843 2472(realised)N
+1118(in)X
+1205(other)X
+1394(distributed)X
+1760(systems.)X
+2077(This)X
+2243(paper)X
+2446(discusses)X
+2768(the)X
+2890(building)X
+3180(blocks,)X
+3433(intercon-)X
+843 2568(nections,)N
+1150(and)X
+1286(conventions)X
+1693(of)X
+1780(Plan)X
+1942(9.)X
+3 f
+555 2856(Introduction.)N
+1 f
+555 2980(Plan)N
+720(9)X
+783(is)X
+859(a)X
+918(general-purpose,)X
+1479(multi-user,)X
+1850(portable)X
+2135(distributed)X
+2499(system)X
+2743(implemented)X
+3183(on)X
+3285(a)X
+3343(variety)X
+3588(of)X
+3677(computers)X
+555 3076(and)N
+691(networks.)X
+1045(It)X
+1114(lacks)X
+1299(a)X
+1355(number)X
+1620(of)X
+1707(features)X
+1982(often)X
+2167(found)X
+2374(in)X
+2456(other)X
+2641(distributed)X
+3003(systems,)X
+3296(including)X
+955 3172(\(i\))N
+1155(A)X
+1233(uniform)X
+1511(distributed)X
+1873(name)X
+2067(space,)X
+955 3268(\(ii\))N
+1155(Process)X
+1420(migration,)X
+955 3364(\(iii\))N
+1155(Lightweight)X
+1566(processes,)X
+955 3460(\(iv\))N
+1155(Distributed)X
+1535(\256le)X
+1657(caching,)X
+955 3556(\(v\))N
+1155(Personalised)X
+1580(workstations,)X
+955 3652(\(vi\))N
+1155(Support)X
+1428(for)X
+1542(X)X
+1620(windows.)X
+555 3776(Unhappy)N
+875(with)X
+1043(the)X
+1167(trends)X
+1389(in)X
+1477(commercial)X
+1882(systems,)X
+2180(we)X
+2299(began)X
+2516(a)X
+2577(few)X
+2723(years)X
+2918(ago)X
+3059(to)X
+3146(design)X
+3380(a)X
+3441(system)X
+3688(that)X
+3833(could)X
+555 3872(adapt)N
+753(well)X
+915(to)X
+1001(changes)X
+1284(in)X
+1370(computing)X
+1736(hardware.)X
+2100(In)X
+2191(particular,)X
+2543(we)X
+2661(wanted)X
+2917(to)X
+3003(build)X
+3190(a)X
+3249(system)X
+3494(that)X
+3637(could)X
+3838(pro\256t)X
+555 3968(from)N
+732(continuing)X
+1095(improvements)X
+1574(in)X
+1656(personal)X
+1948(machines)X
+2271(with)X
+2433(bitmap)X
+2675(graphics,)X
+2987(in)X
+3069(medium-)X
+3378(and)X
+3514(high-speed)X
+3886(net-)X
+555 4064(works,)N
+793(and)X
+931(in)X
+1015(high-performance)X
+1613(microprocessors.)X
+2201(A)X
+2281(common)X
+2583(approach)X
+2900(is)X
+2975(to)X
+3059(connect)X
+3331(a)X
+3389(group)X
+3598(of)X
+3687(small)X
+3881(per-)X
+555 4160(sonal)N
+748(timesharing)X
+1150(systems\320workstations\320by)X
+2076(a)X
+2136(medium-speed)X
+2632(network,)X
+2939(but)X
+3065(this)X
+3204(has)X
+3334(a)X
+3393(number)X
+3661(of)X
+3751(failings.)X
+555 4256(Because)N
+848(each)X
+1021(workstation)X
+1424(has)X
+1556(private)X
+1804(data,)X
+1983(each)X
+2156(must)X
+2336(be)X
+2437(administered)X
+2876(separately;)X
+3249(maintenance)X
+3680(is)X
+3758(dif\256cult)X
+555 4352(to)N
+638(centralise.)X
+1006(The)X
+1151(machines)X
+1474(are)X
+1593(replaced)X
+1886(every)X
+2085(couple)X
+2319(of)X
+2406(years)X
+2596(to)X
+2678(take)X
+2832(advantage)X
+3178(of)X
+3265(technological)X
+3717(improve-)X
+555 4448(ments,)N
+792(rendering)X
+1126(the)X
+1250(hardware)X
+1576(obsolete)X
+1869(often)X
+2060(before)X
+2292(it)X
+2362(has)X
+2495(been)X
+2673(paid)X
+2836(for.)X
+2995(Most)X
+3184(telling,)X
+3433(a)X
+3494(workstation)X
+3897(is)X
+3975(a)X
+555 4544(largely)N
+799(self-contained)X
+1275(system,)X
+1538(not)X
+1661(specialised)X
+2034(to)X
+2117(any)X
+2254(particular)X
+2582(task,)X
+2751(too)X
+2873(slow)X
+3044(and)X
+3180(I/O-bound)X
+3534(for)X
+3648(fast)X
+3784(compi-)X
+555 4640(lation,)N
+795(too)X
+935(expensive)X
+1294(to)X
+1394(be)X
+1508(used)X
+1693(just)X
+1846(to)X
+1946(run)X
+2091(a)X
+2165(window)X
+2461(system.)X
+2761(For)X
+2910(our)X
+3055(purposes,)X
+3398(primarily)X
+3734(software)X
+555 4736(development,)N
+1013(it)X
+1081(seemed)X
+1346(that)X
+1490(an)X
+1590(approach)X
+1909(based)X
+2115(on)X
+2218(distributed)X
+2583(specialisation)X
+3042(rather)X
+3253(than)X
+3414(compromise)X
+3833(could)X
+555 4832(better)N
+759(address)X
+1021(issues)X
+1232(of)X
+1319(cost-effectiveness,)X
+1935(maintenance,)X
+2381(performance,)X
+2828(reliability,)X
+3179(and)X
+3315(security.)X
+3629(We)X
+3761(decided)X
+555 4928(to)N
+645(build)X
+837(a)X
+901(completely)X
+1285(new)X
+1447(system,)X
+1717(including)X
+2047(compiler,)X
+2380(operating)X
+2710(system,)X
+2979(networking)X
+3371(software,)X
+3695(command)X
+555 5024(interpreter,)N
+940(window)X
+1228(system,)X
+1500(and)X
+1646(\(on)X
+1783(the)X
+1911(hardware)X
+2241(side\))X
+2427(terminal.)X
+2764(This)X
+2936(construction)X
+3362(would)X
+3591(also)X
+3749(offer)X
+3935(an)X
+555 5120(occasion)N
+866(to)X
+958(rethink,)X
+1235(revisit,)X
+1485(and)X
+1631(perhaps)X
+1911(even)X
+2093(replace)X
+2356(most)X
+2541(of)X
+2638(the)X
+2766(utilities)X
+3035(we)X
+3159(had)X
+3305(accumulated)X
+3741(over)X
+3913(the)X
+555 5216(years.)N
+555 5340(Plan)N
+719(9)X
+781(is)X
+856(divided)X
+1117(along)X
+1316(lines)X
+1488(of)X
+1576(service)X
+1825(function.)X
+2153(CPU)X
+2329(servers)X
+2578(concentrate)X
+2970(computing)X
+3333(power)X
+3555(into)X
+3700(large)X
+3882(\(not)X
+555 5436(overloaded\))N
+966(multiprocessors;)X
+1522(\256le)X
+1651(servers)X
+1906(provide)X
+2178(repositories)X
+2579(for)X
+2700(storage;)X
+2980(and)X
+3122(terminals)X
+3446(give)X
+3610(each)X
+3784(user)X
+3944(of)X
+555 5532(the)N
+681(system)X
+931(a)X
+995(dedicated)X
+1331(computer)X
+1662(with)X
+1832(bitmap)X
+2082(screen)X
+2316(and)X
+2460(mouse)X
+2696(on)X
+2803(which)X
+3026(to)X
+3115(run)X
+3249(a)X
+3312(window)X
+3597(system.)X
+3886(The)X
+555 5628(sharing)N
+814(of)X
+903(computing)X
+1267(and)X
+1405(\256le)X
+1529(storage)X
+1783(services)X
+2064(provides)X
+2362(a)X
+2420(sense)X
+2616(of)X
+2705(community)X
+3091(for)X
+3207(a)X
+3265(group)X
+3474(of)X
+3563(programmers,)X
+555 5724(amortises)N
+882(costs,)X
+1082(and)X
+1218(centralises)X
+1577(and)X
+1713(hence)X
+1921(simpli\256es)X
+2251(management)X
+2681(and)X
+2817(administration.)X
+
+2 p
+%%Page: 2 2
+10 s 0 xH 0 xS 1 f
+2216 384(-)N
+2263(2)X
+2323(-)X
+555 672(The)N
+713(pieces)X
+947(communicate)X
+1412(by)X
+1525(a)X
+1594(single)X
+1818(protocol,)X
+2138(built)X
+2317(above)X
+2541(a)X
+2609(reliable)X
+2882(data)X
+3048(transport)X
+3365(layer)X
+3558(offered)X
+3823(by)X
+3935(an)X
+555 768(appropriate)N
+946(network,)X
+1254(that)X
+1399(de\256nes)X
+1651(each)X
+1824(service)X
+2077(as)X
+2169(a)X
+2230(rooted)X
+2460(tree)X
+2606(of)X
+2698(\256les.)X
+2896(Even)X
+3086(for)X
+3204(services)X
+3487(not)X
+3613(usually)X
+3868(con-)X
+555 864(sidered)N
+808(as)X
+896(\256les,)X
+1070(the)X
+1189(uni\256ed)X
+1432(design)X
+1662(permits)X
+1923(some)X
+2113(noteworthy)X
+2499(and)X
+2636(pro\256table)X
+2963(simpli\256cation.)X
+3462(Each)X
+3643(process)X
+3904(has)X
+555 960(a)N
+612(local)X
+789(\256le)X
+2 f
+912(name)X
+1120(space)X
+1 f
+1337(that)X
+1478(contains)X
+1766(attachments)X
+2170(to)X
+2253(all)X
+2354(services)X
+2634(the)X
+2753(process)X
+3015(is)X
+3088(using)X
+3281(and)X
+3417(thereby)X
+3678(to)X
+3760(the)X
+3878(\256les)X
+555 1056(in)N
+641(those)X
+834(services.)X
+1157(One)X
+1315(of)X
+1406(the)X
+1528(most)X
+1707(important)X
+2042(jobs)X
+2199(of)X
+2290(a)X
+2350(terminal)X
+2641(is)X
+2718(to)X
+2804(support)X
+3068(its)X
+3167(user's)X
+3382(customised)X
+3765(view)X
+3944(of)X
+555 1152(the)N
+673(entire)X
+876(system)X
+1118(as)X
+1205(represented)X
+1596(by)X
+1696(the)X
+1814(services)X
+2093(visible)X
+2326(in)X
+2408(the)X
+2526(name)X
+2720(space.)X
+555 1276(To)N
+666(be)X
+764(used)X
+933(effectively,)X
+1319(the)X
+1439(system)X
+1683(requires)X
+1964(a)X
+2022(CPU)X
+2198(server,)X
+2436(a)X
+2493(\256le)X
+2616(server,)X
+2854(and)X
+2991(a)X
+3048(terminal;)X
+3358(it)X
+3423(is)X
+3497(intended)X
+3794(to)X
+3877(pro-)X
+555 1372(vide)N
+720(service)X
+975(at)X
+1059(the)X
+1183(level)X
+1365(of)X
+1458(a)X
+1520(departmental)X
+1965(computer)X
+2294(centre)X
+2517(or)X
+2610(larger.)X
+2864(The)X
+3015(CPU)X
+3196(server)X
+3419(and)X
+3561(\256le)X
+3689(server)X
+3912(are)X
+555 1468(large)N
+747(machines)X
+1081(best)X
+1241(housed)X
+1499(in)X
+1592(an)X
+1699(air)X
+1815(conditioned)X
+2224(machine)X
+2526(room)X
+2725(with)X
+2897(conditioned)X
+3305(power.)X
+3576(The)X
+3731(system's)X
+555 1564(strengths)N
+869(stem)X
+1045(in)X
+1132(part)X
+1282(from)X
+1462(economies)X
+1829(of)X
+1920(scale,)X
+2125(and)X
+2265(the)X
+2387(scale)X
+2572(we)X
+2690(have)X
+2866(in)X
+2952(mind)X
+3140(is)X
+3217(large.)X
+3442(One)X
+3600(of)X
+3691(our)X
+3822(goals,)X
+555 1660(perhaps)N
+839(unrealisable,)X
+1281(is)X
+1368(to)X
+1464(unite)X
+1658(the)X
+1790(computing)X
+2166(environment)X
+2605(for)X
+2733(all)X
+2847(of)X
+2948(AT&T)X
+3200(Bell)X
+3367(Laboratories)X
+3806(\(about)X
+555 1756(30,000)N
+821(people\))X
+1108(into)X
+1278(a)X
+1360(single)X
+1597(Plan)X
+1785(9)X
+1871(system)X
+2138(comprising)X
+2543(thousands)X
+2908(of)X
+3020(CPU)X
+3220(and)X
+3381(\256le)X
+3528(servers)X
+3801(spread)X
+555 1852(throughout,)N
+947(and)X
+1084(clustered)X
+1395(in,)X
+1498(the)X
+1617(company's)X
+1990(various)X
+2247(departments.)X
+2700(That)X
+2867(is)X
+2940(clearly)X
+3179(beyond)X
+3435(the)X
+3553(administrative)X
+555 1948(capacity)N
+843(of)X
+930(workstations)X
+1359(on)X
+1459(Ethernets.)X
+555 2072(The)N
+701(following)X
+1033(sections)X
+1312(describe)X
+1601(the)X
+1720(basic)X
+1906(components)X
+2314(of)X
+2402(Plan)X
+2565(9,)X
+2646(explain)X
+2902(the)X
+3020(name)X
+3214(space)X
+3413(and)X
+3549(how)X
+3707(it)X
+3771(is)X
+3844(used,)X
+555 2168(and)N
+701(offer)X
+888(some)X
+1087(examples)X
+1420(of)X
+1517(unusual)X
+1796(services)X
+2085(that)X
+2235(illustrate)X
+2545(how)X
+2713(the)X
+2841(ideas)X
+3036(of)X
+3133(Plan)X
+3304(9)X
+3373(can)X
+3514(be)X
+3619(applied)X
+3884(to)X
+3975(a)X
+555 2264(variety)N
+798(of)X
+885(problems.)X
+3 f
+555 2456(CPU)N
+740(Servers)X
+1 f
+555 2580(Several)N
+830(computers)X
+1198(provide)X
+1477(CPU)X
+1666(service)X
+1928(for)X
+2056(Plan)X
+2232(9.)X
+2346(The)X
+2505(production)X
+2886(CPU)X
+3075(server)X
+3306(is)X
+3393(a)X
+3462(Silicon)X
+3721(Graphics)X
+555 2676(Power)N
+788(Series)X
+1012(machine)X
+1312(with)X
+1481(four)X
+1642(25MHz)X
+1914(MIPS)X
+2127(processors,)X
+2513(128)X
+2660(megabytes)X
+3030(of)X
+3124(memory,)X
+3438(no)X
+3545(disk,)X
+3725(and)X
+3868(a)X
+3931(20)X
+555 2772 0.1944(megabyte-per-second)AN
+1278(back-to-back)X
+1729(DMA)X
+1947(connection)X
+2330(to)X
+2423(the)X
+2552(\256le)X
+2685(server.)X
+2952(It)X
+3031(also)X
+3190(has)X
+3327(Datakit)X
+3593(and)X
+3739(Ethernet)X
+555 2868(controllers)N
+921(to)X
+1006(connect)X
+1279(to)X
+1364(terminals)X
+1685(and)X
+1824(non-Plan)X
+2136(9)X
+2199(systems.)X
+2495([\(null\),)X
+2733(\(null\)])X
+2961(The)X
+3108(operating)X
+3433(system)X
+3677(provides)X
+3975(a)X
+0(Courier)xf 0 f
+1 f
+555 2964(conventional)N
+1006(view)X
+1199(of)X
+1303(processes,)X
+1668(based)X
+1888(on)X
+0(Courier)xf 0 f
+1 f
+0 f
+2005(fork)X
+1 f
+2234(and)X
+0 f
+2387(exec)X
+1 f
+2616(system)X
+2875(calls,)X
+3079([\(null\)])X
+3348(and)X
+3501(of)X
+3605(\256les,)X
+3794(mostly)X
+555 3060(determined)N
+945(by)X
+1054(the)X
+1181(remote)X
+1433(\256le)X
+1564(server.)X
+1830(Once)X
+2029(a)X
+2094(connection)X
+2475(to)X
+2566(the)X
+2692(CPU)X
+2875(server)X
+3100(is)X
+3181(established,)X
+3585(the)X
+3711(user)X
+3873(may)X
+555 3156(begin)N
+753(typing)X
+977(commands)X
+1344(to)X
+1426(a)X
+1482(command)X
+1818(interpreter)X
+2173(in)X
+2255(a)X
+2311(conventional-looking)X
+3016(environment.)X
+3461([\(null\),)X
+3699(\(null\)])X
+555 3280(A)N
+639(multiprocessor)X
+1141(CPU)X
+1322(server)X
+1545(has)X
+1678(several)X
+1932(advantages.)X
+2355(The)X
+2505(most)X
+2685(important)X
+3021(is)X
+3099(its)X
+3199(ability)X
+3428(to)X
+3515(absorb)X
+3754(load.)X
+3957(If)X
+555 3376(the)N
+681(machine)X
+981(is)X
+1061(not)X
+1190(saturated)X
+1507(\(which)X
+1757(can)X
+1896(be)X
+1999(economically)X
+2458(feasible)X
+2735(for)X
+2856(a)X
+2919(multiprocessor\))X
+3449(there)X
+3637(is)X
+3717(usually)X
+3975(a)X
+555 3472(free)N
+702(processor)X
+1031(ready)X
+1231(to)X
+1314(run)X
+1442(a)X
+1499(new)X
+1654(process.)X
+1956(This)X
+2119(is)X
+2193(similar)X
+2436(to)X
+2518(the)X
+2636(notion)X
+2860(of)X
+2947(free)X
+3093(disk)X
+3246(blocks)X
+3475(in)X
+3557(which)X
+3773(to)X
+3855(store)X
+555 3568(new)N
+715(\256les)X
+874(on)X
+980(a)X
+1042(\256le)X
+1170(system.)X
+1458(The)X
+1609(comparison)X
+2009(extends)X
+2280(farther:)X
+2542(just)X
+2682(as)X
+2774(one)X
+2915(might)X
+3126(buy)X
+3271(a)X
+3332(new)X
+3491(disk)X
+3649(when)X
+3848(a)X
+3909(\256le)X
+555 3664(system)N
+802(gets)X
+956(full,)X
+1112(one)X
+1253(may)X
+1416(add)X
+1557(processors)X
+1921(to)X
+2008(a)X
+2069(multiprocessor)X
+2570(when)X
+2769(the)X
+2892(system)X
+3139(gets)X
+3293(busy,)X
+3489(without)X
+3757(needing)X
+555 3760(to)N
+641(replace)X
+898(or)X
+989(duplicate)X
+1306(the)X
+1427(entire)X
+1633(system.)X
+1918(Of)X
+2026(course,)X
+2279(one)X
+2418(may)X
+2579(also)X
+2731(add)X
+2870(new)X
+3027(CPU)X
+3205(servers)X
+3456(and)X
+3595(share)X
+3788(the)X
+3909(\256le)X
+555 3856(servers.)N
+555 3980(The)N
+705(CPU)X
+885(server)X
+1107(performs)X
+1422(compilation,)X
+1849(text)X
+1994(processing,)X
+2382(and)X
+2523(other)X
+2713(applications.)X
+3165(It)X
+3238(has)X
+3369(no)X
+3473(local)X
+3653(storage;)X
+3931(all)X
+555 4076(the)N
+677(permanent)X
+1040(\256les)X
+1197(it)X
+1265(accesses)X
+1562(are)X
+1685(provided)X
+1994(by)X
+2098(remote)X
+2345(servers.)X
+2637(Transient)X
+2964(parts)X
+3144(of)X
+3234(the)X
+3355(name)X
+3552(space,)X
+3774(such)X
+3944(as)X
+555 4172(the)N
+676(collected)X
+989(images)X
+1239(of)X
+1329(active)X
+1544(processes)X
+1875([\(null\)])X
+2130(or)X
+2220(services)X
+2502(provided)X
+2810(by)X
+2913(user)X
+3069(processes,)X
+3419(may)X
+3579(reside)X
+3793(locally)X
+555 4268(but)N
+681(these)X
+870(disappear)X
+1202(when)X
+1400(the)X
+1522(CPU)X
+1701(server)X
+1922(is)X
+1999(rebooted.)X
+2344(Plan)X
+2510(9)X
+2574(CPU)X
+2752(servers)X
+3003(are)X
+3125(as)X
+3215(interchangeable)X
+3747(for)X
+3864(their)X
+555 4364(task\320computation\320)N
+1264(as)X
+1351(are)X
+1470(ordinary)X
+1762(terminals)X
+2080(for)X
+2194(theirs.)X
+3 f
+555 4556(File)N
+704(Servers)X
+1 f
+555 4680(The)N
+707(Plan)X
+876(9)X
+943(\256le)X
+1072(servers)X
+1327(hold)X
+1496(all)X
+1602(permanent)X
+1967(\256les.)X
+2166(The)X
+2317(current)X
+2571(server)X
+2794(is)X
+2873(another)X
+3140(Silicon)X
+3392(Graphics)X
+3708(computer)X
+555 4776(with)N
+733(two)X
+889(processors,)X
+1284(64)X
+1400(megabytes)X
+1779(of)X
+1882(memory,)X
+2205(600)X
+2361(megabytes)X
+2739(of)X
+2841(magnetic)X
+3170(disk,)X
+3358(and)X
+3509(a)X
+3580(300)X
+3735(gigabyte)X
+555 4872(jukebox)N
+841(of)X
+936(write-once)X
+1308(optical)X
+1554(disk)X
+1715(\(WORM\).)X
+2095(\(This)X
+2292(machine)X
+2592(is)X
+2673(to)X
+2763(be)X
+2867(replaced)X
+3167(by)X
+3274(a)X
+3337(MIPS)X
+3550(6280,)X
+3757(a)X
+3820(single)X
+555 4968(processor)N
+887(with)X
+1053(much)X
+1255(greater)X
+1503(I/O)X
+1634(bandwidth.\))X
+2043(It)X
+2116(connects)X
+2421(to)X
+2507(Plan)X
+2673(9)X
+2737(CPU)X
+2916(servers)X
+3167(through)X
+3439(20)X
+3542(megabyte-per-)X
+555 5064(second)N
+798(DMA)X
+1005(links,)X
+1200(and)X
+1336(to)X
+1418(terminals)X
+1736(and)X
+1872(other)X
+2057(machines)X
+2380(through)X
+2649(conventional)X
+3083(networks.)X
+555 5188(The)N
+703(\256le)X
+828(server)X
+1048(presents)X
+1334(to)X
+1419(its)X
+1517(clients)X
+1749(a)X
+1808(\256le)X
+1933(system)X
+2178(rather)X
+2389(than,)X
+2570(say,)X
+2720(an)X
+2819(array)X
+3007(of)X
+3096(disks)X
+3282(or)X
+3371(blocks)X
+3602(or)X
+3691(\256les.)X
+3886(The)X
+555 5284(\256les)N
+712(are)X
+835(named)X
+1073(by)X
+1177(slash-separated)X
+1692(components)X
+2103(that)X
+2247(label)X
+2426(branches)X
+2735(of)X
+2825(a)X
+2884(tree,)X
+3048(and)X
+3187(may)X
+3348(be)X
+3447(addressed)X
+3787(for)X
+3904(I/O)X
+555 5380(at)N
+638(the)X
+761(byte)X
+924(level.)X
+1145(The)X
+1295(location)X
+1578(of)X
+1670(a)X
+1731(\256le)X
+1858(in)X
+1945(the)X
+2068(server)X
+2290(is)X
+2368(invisible)X
+2668(to)X
+2754(the)X
+2876(client.)X
+3118(The)X
+3267(true)X
+3416(\256le)X
+3542(system)X
+3788(resides)X
+555 5476(on)N
+664(the)X
+791(WORM,)X
+1098(and)X
+1243(is)X
+1325(accessed)X
+1636(through)X
+1914(a)X
+1979(two-level)X
+2311(cache)X
+2524(of)X
+2619(magnetic)X
+2941(disk)X
+3102(and)X
+3246(RAM.)X
+3496(The)X
+3649(contents)X
+3944(of)X
+555 5572(recently-used)N
+1012(\256les)X
+1169(reside)X
+1385(in)X
+1471(RAM)X
+1677(and)X
+1817(are)X
+1940(sent)X
+2093(to)X
+2179(the)X
+2301(CPU)X
+2480(server)X
+2701(rapidly)X
+2952(by)X
+3056(DMA)X
+3267(over)X
+3433(a)X
+3492(high-speed)X
+3867(link,)X
+555 5668(which)N
+777(is)X
+855(much)X
+1058(faster)X
+1262(than)X
+1425(regular)X
+1678(disk)X
+1836(although)X
+2141(not)X
+2268(as)X
+2360(fast)X
+2501(as)X
+2593(local)X
+2774(memory.)X
+3106(The)X
+3256(magnetic)X
+3575(disk)X
+3733(acts)X
+3883(as)X
+3975(a)X
+555 5764(cache)N
+762(for)X
+879(the)X
+1000(WORM)X
+1281(and)X
+1420(simultaneously)X
+1927(as)X
+2017(a)X
+2076(backup)X
+2330(medium)X
+2614(for)X
+2730(the)X
+2850(RAM.)X
+3094(With)X
+3276(the)X
+3396(high-speed)X
+3770(links,)X
+3967(it)X
+
+3 p
+%%Page: 3 3
+0(Courier)xf 0 f
+10 s 0 xH 0 xS 0 f
+1 f
+2216 384(-)N
+2263(3)X
+2323(-)X
+555 672(is)N
+639(unnecessary)X
+1063(for)X
+1188(clients)X
+1428(to)X
+1521(cache)X
+1736(data;)X
+1922(instead)X
+2179(the)X
+2307(\256le)X
+2439(server)X
+2666(centralises)X
+3035(the)X
+3163(caching)X
+3443(for)X
+3567(all)X
+3677(its)X
+3782(clients,)X
+555 768(avoiding)N
+855(the)X
+973(problems)X
+1291(of)X
+1378(distributed)X
+1740(caches.)X
+555 892(The)N
+706(\256le)X
+834(server)X
+1057(actually)X
+1337(presents)X
+1626(several)X
+1880(\256le)X
+2008(systems.)X
+2327(One,)X
+2507(the)X
+2631(``main'')X
+2925(system,)X
+3193(is)X
+3272(used)X
+3445(as)X
+3538(the)X
+3662(\256le)X
+3789(system)X
+555 988(for)N
+677(most)X
+860(clients.)X
+1137(Other)X
+1348(systems)X
+1629(provide)X
+1902(less)X
+2050(generally-used)X
+2551(data)X
+2713(for)X
+2835(private)X
+3086(applications.)X
+3541(One)X
+3703(service)X
+3958(is)X
+555 1084(unusual:)N
+848(the)X
+968(backup)X
+1222(system.)X
+1506(Once)X
+1698(a)X
+1756(day,)X
+1914(the)X
+2033(\256le)X
+2156(server)X
+2374(freezes)X
+2624(activity)X
+2885(on)X
+2986(the)X
+3105(main)X
+3286(\256le)X
+3409(system)X
+3652(and)X
+3789(\257ushes)X
+555 1180(the)N
+681(data)X
+843(in)X
+933(that)X
+1081(system)X
+1331(to)X
+1421(the)X
+1546(WORM.)X
+1871(Normal)X
+2143(\256le)X
+2272(service)X
+2527(continues)X
+2861(unaffected,)X
+3248(but)X
+3377(changes)X
+3663(to)X
+3752(\256les)X
+3912(are)X
+555 1276(applied)N
+820(to)X
+911(a)X
+976(fresh)X
+1166(hierarchy,)X
+1518(fabricated)X
+1868(on)X
+1976(demand,)X
+2278(using)X
+2479(a)X
+2543(copy-on-write)X
+3026(scheme.)X
+3315([\(null\)])X
+3575(Thus,)X
+3783(the)X
+3909(\256le)X
+555 1372(tree)N
+700(is)X
+777(split)X
+938(into)X
+1086(two:)X
+1252(a)X
+1312(read-only)X
+1644(version)X
+1904(representing)X
+2325(the)X
+2447(system)X
+2693(at)X
+2775(the)X
+2897(time)X
+3063(of)X
+3154(the)X
+3276(dump,)X
+3501(and)X
+3640(an)X
+3739(ordinary)X
+555 1468(system)N
+820(that)X
+983(continues)X
+1333(to)X
+1438(provide)X
+1725(normal)X
+1994(service.)X
+2304(The)X
+2471(roots)X
+2673(of)X
+2782(these)X
+2989(old)X
+3133(\256le)X
+3277(trees)X
+3471(are)X
+3612(available)X
+3944(as)X
+555 1564(directories)N
+916(in)X
+1000(a)X
+1058(\256le)X
+1182(system)X
+1426(that)X
+1568(may)X
+1728(be)X
+1826(accessed)X
+2130(exactly)X
+2384(as)X
+2473(any)X
+2611(other)X
+2798(\(read-only\))X
+3182(system.)X
+3466(For)X
+3599(example,)X
+3913(the)X
+555 1660(\256le)N
+0 f
+682(/usr/rob/doc/plan9.ms)X
+1 f
+1715(as)X
+1807(it)X
+1876(existed)X
+2128(on)X
+2233(April)X
+2427(1,)X
+2512(1990,)X
+2716(can)X
+2852(be)X
+2952(accessed)X
+3258(through)X
+3531(the)X
+3653(backup)X
+3909(\256le)X
+555 1756(system)N
+820(by)X
+943(the)X
+1084(name)X
+0 f
+1301(/1990/0401/usr/rob/doc/plan9.ms)X
+1 f
+(.)S
+2871(This)X
+3055(scheme)X
+3338(permits)X
+3620(recovery)X
+3944(or)X
+555 1852(comparison)N
+954(of)X
+1045(lost)X
+1184(\256les)X
+1341(by)X
+1445(traditional)X
+1798(commands)X
+2169(such)X
+2340(as)X
+2431(\256le)X
+2557(copy)X
+2737(and)X
+2877(comparison)X
+3275(routines)X
+3557(rather)X
+3769(than)X
+3931(by)X
+555 1948(special)N
+805(utilities)X
+1071(in)X
+1160(a)X
+1223(backup)X
+1482(subsystem.)X
+1882(Moreover,)X
+2245(the)X
+2369(backup)X
+2627(system)X
+2875(is)X
+2954(provided)X
+3265(by)X
+3371(the)X
+3495(same)X
+3686(\256le)X
+3814(server)X
+555 2044(and)N
+695(the)X
+817(same)X
+1006(mechanism)X
+1395(as)X
+1486(the)X
+1608(original)X
+1881(\256les)X
+2038(so)X
+2133(permissions)X
+2539(in)X
+2625(the)X
+2747(backup)X
+3003(system)X
+3249(are)X
+3372(identical)X
+3672(to)X
+3757(those)X
+3949(in)X
+555 2140(the)N
+673(main)X
+853(system;)X
+1117(one)X
+1253(cannot)X
+1487(use)X
+1614(the)X
+1732(backup)X
+1984(data)X
+2138(to)X
+2220(subvert)X
+2476(security.)X
+3 f
+555 2332(Terminals)N
+1 f
+555 2456(The)N
+706(standard)X
+1004(terminal)X
+1297(for)X
+1417(Plan)X
+1585(9)X
+1651(is)X
+1730(a)X
+1792(Gnot)X
+1978(\(with)X
+2173(silent)X
+2372('G'\),)X
+2557(a)X
+2618(locally-designed)X
+3173(machine)X
+3470(of)X
+3562(which)X
+3783(several)X
+555 2552(hundred)N
+840(have)X
+1014(been)X
+1188(manufactured.)X
+1692(The)X
+1839(terminal's)X
+2186(hardware)X
+2508(is)X
+2583(reminiscent)X
+2979(of)X
+3068(a)X
+3126(diskless)X
+3401(workstation:)X
+3822(4)X
+3883(or)X
+3971(8)X
+555 2648(megabytes)N
+927(of)X
+1023(memory,)X
+1339(a)X
+1404(25MHz)X
+1678(68020)X
+1907(processor,)X
+2264(a)X
+2329(1024)X
+9 f
+(\264)S
+1 f
+2533(1024)X
+2722(pixel)X
+2911(display)X
+3171(with)X
+3342(two)X
+3491(bits)X
+3635(per)X
+3767(pixel,)X
+3975(a)X
+555 2744(keyboard,)N
+895(and)X
+1032(a)X
+1089(mouse.)X
+1359(It)X
+1429(has)X
+1557(no)X
+1658(external)X
+1938(storage)X
+2191(and)X
+2328(no)X
+2429(expansion)X
+2775(bus;)X
+2929(it)X
+2994(is)X
+3068(a)X
+3125(terminal,)X
+3433(not)X
+3556(a)X
+3613(workstation.)X
+555 2840(A)N
+641(2)X
+709(megabit)X
+995(per)X
+1126(second)X
+1377(packet-switched)X
+1927(distribution)X
+2322(network)X
+2612(connects)X
+2920(the)X
+3045(terminals)X
+3370(to)X
+3459(the)X
+3584(CPU)X
+3766(and)X
+3909(\256le)X
+555 2936(servers.)N
+848(Although)X
+1175(the)X
+1298(bandwidth)X
+1661(is)X
+1739(low)X
+1884(for)X
+2003(applications)X
+2415(such)X
+2587(as)X
+2679(compilation,)X
+3106(it)X
+3175(is)X
+3253(more)X
+3443(than)X
+3606(adequate)X
+3917(for)X
+555 3032(the)N
+677(terminal's)X
+1026(intended)X
+1326(purpose:)X
+1626(to)X
+1712(provide)X
+1981(a)X
+2041(window)X
+2323(system,)X
+2589(that)X
+2733(is,)X
+2830(a)X
+2889(multiplexed)X
+3294(interface)X
+3599(to)X
+3684(the)X
+3805(rest)X
+3944(of)X
+555 3128(Plan)N
+717(9.)X
+555 3252(Unlike)N
+796(a)X
+855(workstation,)X
+1276(the)X
+1397(Gnot)X
+1580(does)X
+1750(not)X
+1875(handle)X
+2112(compilation;)X
+2539(that)X
+2682(is)X
+2758(done)X
+2937(by)X
+3040(the)X
+3161(CPU)X
+3338(server.)X
+3597(The)X
+3744(terminal)X
+555 3348(runs)N
+731(a)X
+804(version)X
+1077(of)X
+1181(the)X
+1316(CPU)X
+1508(server's)X
+1800(operating)X
+2140(system,)X
+2419(con\256gured)X
+2799(for)X
+2930(a)X
+3003(single,)X
+3251(smaller)X
+3524(processor)X
+3869(with)X
+555 3444(support)N
+826(for)X
+951(bitmap)X
+1204(graphics,)X
+1527(and)X
+1674(uses)X
+1843(that)X
+1994(to)X
+2087(run)X
+2225(programs)X
+2559(such)X
+2737(as)X
+2835(a)X
+2902(window)X
+3190(system)X
+3442(and)X
+3588(a)X
+3654(text)X
+3804(editor.)X
+555 3540(Files)N
+730(are)X
+849(provided)X
+1154(by)X
+1254(the)X
+1372(standard)X
+1664(\256le)X
+1786(server)X
+2003(over)X
+2166(the)X
+2284(terminal's)X
+2629(network)X
+2912(connection.)X
+555 3664(Just)N
+704(like)X
+849(old)X
+976(character)X
+1297(terminals,)X
+1639(all)X
+1743(Gnots)X
+1958(are)X
+2081(equivalent,)X
+2459(as)X
+2550(they)X
+2712(have)X
+2888(no)X
+2992(private)X
+3239(storage)X
+3495(either)X
+3702(locally)X
+3944(or)X
+555 3760(on)N
+662(the)X
+787(\256le)X
+916(server.)X
+1180(They)X
+1372(are)X
+1498(inexpensive)X
+1907(enough)X
+2169(that)X
+2315(every)X
+2520(member)X
+2809(of)X
+2902(our)X
+3035(research)X
+3330(centre)X
+3553(can)X
+3691(have)X
+3869(two:)X
+555 3856(one)N
+699(at)X
+785(work)X
+978(and)X
+1122(one)X
+1266(at)X
+1352(home.)X
+1598(A)X
+1684(person)X
+1926(working)X
+2221(on)X
+2329(a)X
+2393(Gnot)X
+2581(at)X
+2667(home)X
+2873(sees)X
+3034(exactly)X
+3293(the)X
+3418(same)X
+3610(system)X
+3859(as)X
+3953(at)X
+555 3952(work,)N
+769(as)X
+865(all)X
+974(the)X
+1101(\256les)X
+1262(and)X
+1406(computing)X
+1776(resources)X
+2108(remain)X
+2359(at)X
+2445(work)X
+2638(where)X
+2863(they)X
+3029(can)X
+3169(be)X
+3273(shared)X
+3511(and)X
+3655(maintained)X
+555 4048(effectively.)N
+3 f
+555 4240(Networks)N
+1 f
+555 4364(Plan)N
+722(9)X
+787(has)X
+919(a)X
+980(variety)X
+1228(of)X
+1320(networks)X
+1639(that)X
+1783(connect)X
+2057(the)X
+2179(components.)X
+2630(CPU)X
+2809(servers)X
+3061(and)X
+3201(\256le)X
+3327(servers)X
+3579(communicate)X
+555 4460(over)N
+732(back-to-back)X
+1186(DMA)X
+1407(controllers.)X
+1824(That)X
+2005(is)X
+2092(only)X
+2267(practical)X
+2577(for)X
+2704(the)X
+2835(scale)X
+3029(of,)X
+3149(say,)X
+3309(a)X
+3378(computer)X
+3714(centre)X
+3944(or)X
+555 4556(departmental)N
+1004(computing)X
+1376(resource.)X
+1718(More)X
+1921(distant)X
+2163(machines)X
+2495(are)X
+2623(connected)X
+2978(by)X
+3087(traditional)X
+3445(networks)X
+3768(such)X
+3944(as)X
+555 4652(Ethernet)N
+862(or)X
+964(Datakit.)X
+1275(A)X
+1368(terminal)X
+1670(or)X
+1772(CPU)X
+1962(server)X
+2194(may)X
+2367(use)X
+2508(a)X
+2578(remote)X
+2835(\256le)X
+2971(server)X
+3202(completely)X
+3592(transparently)X
+555 4748(except)N
+787(for)X
+903(performance)X
+1331(considerations.)X
+1855(As)X
+1965(our)X
+2093(Datakit)X
+2350(network)X
+2634(spans)X
+2833(the)X
+2952(country,)X
+3238(Plan)X
+3401(9)X
+3462(systems)X
+3736(could)X
+3935(be)X
+555 4844(assembled)N
+909(on)X
+1009(a)X
+1065(large)X
+1246(scale,)X
+1447(although)X
+1747(this)X
+1882(has)X
+2009(not)X
+2131(been)X
+2303(tried)X
+2470(in)X
+2552(practice.)X
+2847(\(See)X
+3010(Figure)X
+3239(1.\))X
+555 4968(To)N
+673(keep)X
+854(their)X
+1030(cost)X
+1187(down,)X
+1413(Gnots)X
+1632(employ)X
+1900(an)X
+2004(inexpensive)X
+2415(network)X
+2706(that)X
+2854(uses)X
+3020(standard)X
+3320(telephone)X
+3660(wire)X
+3831(and)X
+3975(a)X
+555 5064(single-chip)N
+931(interface.)X
+1273(\(The)X
+1445(throughput)X
+1816(is)X
+1889(respectable,)X
+2291(about)X
+2489(120)X
+2629(kilobytes)X
+2942(per)X
+3065(second.\))X
+555 5188(To)N
+665(get)X
+784(even)X
+957(that)X
+1098(bandwidth)X
+1457(to)X
+1540(home)X
+1739(is)X
+1812(of)X
+1899(course)X
+2129(problematic.)X
+2572(Some)X
+2774(of)X
+2861(us)X
+2952(have)X
+3124(DS-1)X
+3313(lines)X
+3484(at)X
+3562(1.54)X
+3722(megabits)X
+555 5284(per)N
+689(second;)X
+965(others)X
+1191(are)X
+1320(experimenting)X
+1813(with)X
+1985(more)X
+2180(modest)X
+2441(communications)X
+3000(equipment.)X
+3408(Since)X
+3616(the)X
+3744(terminal)X
+555 5380(only)N
+735(mediates)X
+1058(communication\320it)X
+1718(instructs)X
+2027(the)X
+2163(CPU)X
+2356(server)X
+2591(to)X
+2691(connect)X
+2979(to)X
+3078(the)X
+3213(\256le)X
+3352(server)X
+3586(but)X
+3725(does)X
+3909(not)X
+555 5476(participate)N
+922(in)X
+1012(the)X
+1137(resulting)X
+1444(communication)X
+1969(\320the)X
+2174(relatively)X
+2504(low)X
+2651(bandwidth)X
+3016(to)X
+3105(the)X
+3230(terminal)X
+3524(does)X
+3698(not)X
+3827(affect)X
+555 5572(the)N
+673(overall)X
+916(performance)X
+1343(of)X
+1430(the)X
+1548(system.)X
+
+4 p
+%%Page: 4 4
+0(Courier)xf 0 f
+10 s 0 xH 0 xS 0 f
+1 f
+2216 384(-)N
+2263(4)X
+2323(-)X
+1868 2934 MXY
+57 34 De
+1868 2871 MXY
+57 34 De
+2877 MY
+0 57 Dl
+1868 2877 MXY
+0 57 Dl
+2259 2583 MXY
+0 57 Dl
+1977 2583 MXY
+0 57 Dl
+2346 2410 MXY
+-28 57 Dl
+1897 2410 MXY
+28 57 Dl
+2269 2369(CPU)N
+2254 2410 MXY
+0 -115 Dl
+172 0 Dl
+2427 MX
+0 115 Dl
+-172 0 Dl
+2121 MX
+0 57 Dl
+2044 2369(CPU)N
+2029 2410 MXY
+0 -115 Dl
+172 0 Dl
+2202 MX
+0 115 Dl
+-172 0 Dl
+1820 2369(CPU)N
+1804 2410 MXY
+0 -115 Dl
+172 0 Dl
+1977 MX
+0 115 Dl
+-172 0 Dl
+2150 2756 MXY
+0 -115 Dl
+253 0 Dl
+0 115 Dl
+-253 0 Dl
+2237 2714(\256le)N
+1839 2756 MXY
+0 -115 Dl
+253 0 Dl
+0 115 Dl
+-253 0 Dl
+1926 2714(\256le)N
+1758 2583 MXY
+0 -126 Dl
+2456 MY
+696 0 Dl
+2455 MX
+0 126 Dl
+2583 MY
+-696 0 Dl
+1845 2541(high)N
+2007(speed)X
+2210(DMA)X
+2375 2410 MXY
+0 0 Dl
+2934 MY
+57 34 De
+2375 2871 MXY
+57 34 De
+2877 MY
+0 57 Dl
+2375 2877 MXY
+0 57 Dl
+2259 MX
+57 34 De
+2259 2871 MXY
+57 34 De
+2317 2877 MXY
+0 57 Dl
+2259 2877 MXY
+0 57 Dl
+2150 MX
+57 34 De
+2150 2871 MXY
+57 34 De
+2208 2877 MXY
+0 57 Dl
+2150 2877 MXY
+0 57 Dl
+2346 2756 MXY
+57 80 Dl
+2288 2756 MXY
+0 80 Dl
+2208 2756 MXY
+-28 80 Dl
+2006 2756 MXY
+28 80 Dl
+2006 2934 MXY
+57 34 De
+2006 2871 MXY
+57 34 De
+2064 2877 MXY
+0 57 Dl
+2006 2877 MXY
+0 57 Dl
+1897 2836 MXY
+28 -80 Dl
+2766 2042 MXY
+D~  0 426 46 51 80 0
+ D~~
+2599 2042 MXY
+D~  0 397 -63 80 -92 0
+ D~~
+3008 2934 MXY
+57 34 De
+3008 2871 MXY
+57 34 De
+3066 2877 MXY
+0 57 Dl
+3008 2877 MXY
+0 57 Dl
+3400 2583 MXY
+0 57 Dl
+3118 2583 MXY
+0 57 Dl
+3486 2410 MXY
+-28 57 Dl
+3037 2410 MXY
+28 57 Dl
+3409 2369(CPU)N
+3394 2410 MXY
+0 -115 Dl
+172 0 Dl
+3567 MX
+0 115 Dl
+-172 0 Dl
+3262 MX
+0 57 Dl
+3185 2369(CPU)N
+3170 2410 MXY
+0 -115 Dl
+172 0 Dl
+0 115 Dl
+-172 0 Dl
+2960 2369(CPU)N
+2945 2410 MXY
+0 -115 Dl
+172 0 Dl
+3118 MX
+0 115 Dl
+-172 0 Dl
+3291 2756 MXY
+0 -115 Dl
+253 0 Dl
+0 115 Dl
+-253 0 Dl
+3378 2714(\256le)N
+2979 2756 MXY
+0 -115 Dl
+253 0 Dl
+3233 MX
+0 115 Dl
+-253 0 Dl
+3067 2714(\256le)N
+2899 2583 MXY
+0 -126 Dl
+2456 MY
+696 0 Dl
+3596 MX
+0 126 Dl
+2583 MY
+-696 0 Dl
+2986 2541(high)N
+3148(speed)X
+3351(DMA)X
+3515 2410 MXY
+0 0 Dl
+2934 MY
+57 34 De
+3515 2871 MXY
+57 34 De
+3573 2877 MXY
+0 57 Dl
+3515 2877 MXY
+0 57 Dl
+3400 MX
+57 34 De
+3400 2871 MXY
+57 34 De
+3458 2877 MXY
+0 57 Dl
+3400 2877 MXY
+0 57 Dl
+3291 MX
+57 34 De
+3291 2871 MXY
+57 34 De
+2877 MY
+0 57 Dl
+3291 2877 MXY
+0 57 Dl
+3486 2756 MXY
+57 80 Dl
+3429 2756 MXY
+0 80 Dl
+3348 2756 MXY
+-28 80 Dl
+3147 2756 MXY
+28 80 Dl
+3147 2934 MXY
+57 34 De
+3147 2871 MXY
+57 34 De
+2877 MY
+0 57 Dl
+3147 2877 MXY
+0 57 Dl
+3037 2836 MXY
+28 -80 Dl
+2018 2042 MXY
+0 -259 Dl
+1782 MY
+1589 0 Dl
+0 259 Dl
+2042 MY
+-1589 0 Dl
+3003 1189 MXY
+11 Dc
+2968 MX
+11 Dc
+2933 MX
+11 Dc
+2899 MX
+11 Dc
+2870 MX
+11 Dc
+3031 MX
+11 Dc
+3066 MX
+11 Dc
+3066 1224 MXY
+11 Dc
+3031 MX
+11 Dc
+3003 MX
+11 Dc
+2968 MX
+11 Dc
+2933 MX
+11 Dc
+2899 MX
+11 Dc
+2870 MX
+11 Dc
+2870 1258 MXY
+11 Dc
+2899 MX
+11 Dc
+2933 MX
+11 Dc
+2968 MX
+11 Dc
+3003 MX
+11 Dc
+3031 MX
+11 Dc
+3066 MX
+11 Dc
+2916 1137 MXY
+0 -144 Dl
+92 0 Dl
+0 144 Dl
+-92 0 Dl
+2887 1166 MXY
+0 -201 Dl
+964 MY
+144 0 Dl
+0 201 Dl
+1166 MY
+-144 0 Dl
+2841 1281 MXY
+0 -103 Dl
+264 0 Dl
+3106 MX
+0 103 Dl
+-264 0 Dl
+3244 1201 MXY
+11 Dc
+3216 1218 MXY
+11 Dc
+3187 1201 MXY
+11 Dc
+3187 1178 MXY
+69 Dc
+2841 1224 MXY
+D~  -34 0 0 -92 80 0
+ D~~
+3221 1143 MXY
+D~  0 -40 -69 11 -46 -23 -57 34
+ D~~
+3331 988 MXY
+11 Dc
+3296 MX
+11 Dc
+3262 MX
+11 Dc
+3227 MX
+11 Dc
+3198 MX
+11 Dc
+3360 MX
+11 Dc
+3394 MX
+11 Dc
+3394 1022 MXY
+11 Dc
+3360 MX
+11 Dc
+3331 MX
+11 Dc
+3296 MX
+11 Dc
+3262 MX
+11 Dc
+3227 MX
+11 Dc
+3198 MX
+11 Dc
+3198 1057 MXY
+11 Dc
+3227 MX
+11 Dc
+3262 MX
+11 Dc
+3296 MX
+11 Dc
+3331 MX
+11 Dc
+3360 MX
+11 Dc
+3394 MX
+11 Dc
+3244 936 MXY
+0 -144 Dl
+92 0 Dl
+3337 MX
+0 144 Dl
+-92 0 Dl
+3216 964 MXY
+0 -201 Dl
+144 0 Dl
+0 201 Dl
+-144 0 Dl
+3170 1080 MXY
+0 -103 Dl
+976 MY
+264 0 Dl
+3435 MX
+0 103 Dl
+1080 MY
+-264 0 Dl
+3573 999 MXY
+11 Dc
+3544 1016 MXY
+11 Dc
+3515 999 MXY
+11 Dc
+3515 976 MXY
+69 Dc
+3170 1022 MXY
+D~  -34 0 0 -92 80 0
+ D~~
+3550 941 MXY
+D~  0 -40 -69 11 -46 -23 -57 34
+ D~~
+3757 1218 MXY
+11 Dc
+3723 MX
+11 Dc
+3688 MX
+11 Dc
+3653 MX
+11 Dc
+3625 MX
+11 Dc
+3786 MX
+11 Dc
+3820 MX
+11 Dc
+3820 1252 MXY
+11 Dc
+3786 MX
+11 Dc
+3757 MX
+11 Dc
+3723 MX
+11 Dc
+3688 MX
+11 Dc
+3653 MX
+11 Dc
+3625 MX
+11 Dc
+3625 1287 MXY
+11 Dc
+3653 MX
+11 Dc
+3688 MX
+11 Dc
+3723 MX
+11 Dc
+3757 MX
+11 Dc
+3786 MX
+11 Dc
+3820 MX
+11 Dc
+3671 1166 MXY
+0 -144 Dl
+92 0 Dl
+0 144 Dl
+-92 0 Dl
+3642 1195 MXY
+0 -201 Dl
+993 MY
+144 0 Dl
+0 201 Dl
+1195 MY
+-144 0 Dl
+3596 1310 MXY
+0 -103 Dl
+1206 MY
+264 0 Dl
+3861 MX
+0 103 Dl
+1310 MY
+-264 0 Dl
+3999 1229 MXY
+11 Dc
+3970 1247 MXY
+11 Dc
+3941 1229 MXY
+11 Dc
+3941 1206 MXY
+69 Dc
+3596 1252 MXY
+D~  -34 0 0 -92 80 0
+ D~~
+3976 1172 MXY
+D~  0 -40 -69 11 -46 -23 -57 34
+ D~~
+2968 1287 MXY
+230 161 Dl
+3296 1085 MXY
+97 264 Dl
+3723 1316 MXY
+-63 132 Dl
+3245 1436(distribution)N
+3198 1546 MXY
+0 -195 Dl
+1350 MY
+460 0 Dl
+3659 MX
+0 195 Dl
+1546 MY
+-460 0 Dl
+3298 1499(network)N
+1614 1126 MXY
+11 Dc
+1580 MX
+11 Dc
+1545 MX
+11 Dc
+1511 MX
+11 Dc
+1482 MX
+11 Dc
+1643 MX
+11 Dc
+1678 MX
+11 Dc
+1678 1160 MXY
+11 Dc
+1643 MX
+11 Dc
+1614 MX
+11 Dc
+1580 MX
+11 Dc
+1545 MX
+11 Dc
+1511 MX
+11 Dc
+1482 MX
+11 Dc
+1482 1195 MXY
+11 Dc
+1511 MX
+11 Dc
+1545 MX
+11 Dc
+1580 MX
+11 Dc
+1614 MX
+11 Dc
+1643 MX
+11 Dc
+1678 MX
+11 Dc
+1528 1074 MXY
+0 -144 Dl
+92 0 Dl
+0 144 Dl
+-92 0 Dl
+1499 1103 MXY
+0 -201 Dl
+901 MY
+144 0 Dl
+0 201 Dl
+1103 MY
+-144 0 Dl
+1453 1218 MXY
+0 -103 Dl
+1114 MY
+264 0 Dl
+1718 MX
+0 103 Dl
+1218 MY
+-264 0 Dl
+1856 1137 MXY
+11 Dc
+1827 1155 MXY
+11 Dc
+1799 1137 MXY
+11 Dc
+1799 1114 MXY
+69 Dc
+1453 1160 MXY
+D~  -34 0 0 -92 80 0
+ D~~
+1833 1080 MXY
+D~  0 -40 -69 11 -46 -23 -57 34
+ D~~
+1943 924 MXY
+11 Dc
+1908 MX
+11 Dc
+1874 MX
+11 Dc
+1839 MX
+11 Dc
+1810 MX
+11 Dc
+1971 MX
+11 Dc
+2006 MX
+11 Dc
+2006 959 MXY
+11 Dc
+1971 MX
+11 Dc
+1943 MX
+11 Dc
+1908 MX
+11 Dc
+1874 MX
+11 Dc
+1839 MX
+11 Dc
+1810 MX
+11 Dc
+1810 993 MXY
+11 Dc
+1839 MX
+11 Dc
+1874 MX
+11 Dc
+1908 MX
+11 Dc
+1943 MX
+11 Dc
+1971 MX
+11 Dc
+2006 MX
+11 Dc
+1856 872 MXY
+0 -144 Dl
+92 0 Dl
+0 144 Dl
+-92 0 Dl
+1827 901 MXY
+0 -201 Dl
+144 0 Dl
+0 201 Dl
+-144 0 Dl
+1781 1016 MXY
+0 -103 Dl
+264 0 Dl
+2046 MX
+0 103 Dl
+-264 0 Dl
+2185 936 MXY
+11 Dc
+2156 953 MXY
+11 Dc
+2127 936 MXY
+11 Dc
+2127 913 MXY
+69 Dc
+1781 959 MXY
+D~  -34 0 0 -92 80 0
+ D~~
+2162 878 MXY
+D~  0 -40 -69 11 -46 -23 -57 34
+ D~~
+2369 1155 MXY
+11 Dc
+2334 MX
+11 Dc
+2300 MX
+11 Dc
+2265 MX
+11 Dc
+2236 MX
+11 Dc
+2398 MX
+11 Dc
+2432 MX
+11 Dc
+2432 1189 MXY
+11 Dc
+2398 MX
+11 Dc
+2369 MX
+11 Dc
+2334 MX
+11 Dc
+2300 MX
+11 Dc
+2265 MX
+11 Dc
+2236 MX
+11 Dc
+2236 1224 MXY
+11 Dc
+2265 MX
+11 Dc
+2300 MX
+11 Dc
+2334 MX
+11 Dc
+2369 MX
+11 Dc
+2398 MX
+11 Dc
+2432 MX
+11 Dc
+2283 1103 MXY
+0 -144 Dl
+92 0 Dl
+0 144 Dl
+-92 0 Dl
+2254 1132 MXY
+0 -201 Dl
+930 MY
+144 0 Dl
+0 201 Dl
+1132 MY
+-144 0 Dl
+2208 1247 MXY
+0 -103 Dl
+1143 MY
+264 0 Dl
+2473 MX
+0 103 Dl
+1247 MY
+-264 0 Dl
+2611 1166 MXY
+11 Dc
+2582 1183 MXY
+11 Dc
+2553 1166 MXY
+11 Dc
+2553 1143 MXY
+69 Dc
+2208 1189 MXY
+D~  -34 0 0 -92 80 0
+ D~~
+2588 1108 MXY
+D~  0 -40 -69 11 -46 -23 -57 34
+ D~~
+1580 1224 MXY
+230 161 Dl
+1908 1022 MXY
+97 264 Dl
+2334 1252 MXY
+-63 132 Dl
+1857 1372(distribution)N
+1810 1483 MXY
+0 -195 Dl
+1287 MY
+460 0 Dl
+2271 MX
+0 195 Dl
+1483 MY
+-460 0 Dl
+1910 1436(network)N
+2023 1500 MXY
+D~  0 57 28 57 28 0 28 57 0 109
+ D~~
+3446 1558 MXY
+D~  0 86 57 28 0 109
+ D~~
+2369 1942(Nationwide)N
+2763(Long)X
+2952(Haul)X
+3 f
+1829 3304(Figure)N
+2076(1)X
+2136(-)X
+2183(Plan)X
+2358(9)X
+2418(Topology)X
+555 3496(Name)N
+776(Spaces)X
+1 f
+555 3620(There)N
+769(are)X
+894(two)X
+1040(kinds)X
+1239(of)X
+1332(name)X
+1532(space)X
+1737(in)X
+1825(Plan)X
+1993(9:)X
+2081(the)X
+2205(global)X
+2430(space)X
+2634(of)X
+2726(the)X
+2849(names)X
+3079(of)X
+3171(the)X
+3294(various)X
+3555(servers)X
+3808(on)X
+3913(the)X
+555 3716(network)N
+850(and)X
+998(the)X
+1128(local)X
+1316(space)X
+1527(of)X
+1626(\256les)X
+1791(and)X
+1939(servers)X
+2199(visible)X
+2444(to)X
+2538(a)X
+2606(process.)X
+2919(Names)X
+3173(of)X
+3271(machines)X
+3605(and)X
+3752(services)X
+555 3812(connected)N
+910(to)X
+1001(Datakit)X
+1266(are)X
+1394(hierarchical,)X
+1823(for)X
+1945(example)X
+0 f
+2245(nj/mh/astro/helix)X
+1 f
+(,)S
+3109(de\256ning)X
+3399(\(roughly\))X
+3730(the)X
+3856(area,)X
+555 3908(building,)N
+868(department,)X
+1276(and)X
+1419(machine)X
+1718(in)X
+1807(a)X
+1870(department.)X
+2278([\(null\)])X
+2537(Because)X
+2832(the)X
+2957(network)X
+3247(provides)X
+3550(naming)X
+3816(for)X
+3936(its)X
+555 4004(machines,)N
+919(global)X
+1160(naming)X
+1441(issues)X
+1673(need)X
+1866(not)X
+2009(be)X
+2126(handled)X
+2421(directly)X
+2707(by)X
+2828(Plan)X
+3011(9.)X
+3132(However)X
+3468(one)X
+3624(of)X
+3731(Plan)X
+3913(9's)X
+555 4100(fundamental)N
+981(operations)X
+1340(is)X
+1418(to)X
+1505(attach)X
+1722(network)X
+2010(services)X
+2294(to)X
+2381(the)X
+2504(local)X
+2685(name)X
+2883(space)X
+3086(on)X
+3190(a)X
+3250(per-process)X
+3645(basis.)X
+3869(This)X
+555 4196(\256ne-grained)N
+967(control)X
+1218(of)X
+1309(the)X
+1431(local)X
+1611(name)X
+1809(space)X
+2011(is)X
+2087(used)X
+2257(to)X
+2342(address)X
+2606(issues)X
+2820(of)X
+2910(customisability,)X
+3441(transparency,)X
+3895(and)X
+555 4292(heterogeneity.)N
+555 4416(The)N
+710(protocol)X
+1007(for)X
+1131(communicating)X
+1659(with)X
+1831(Plan)X
+2003(9)X
+2073(services)X
+2362(is)X
+2445(\256le-oriented;)X
+2889(all)X
+2999(services)X
+3288(must)X
+3473(implement)X
+3844(a)X
+3909(\256le)X
+555 4512(system.)N
+847(That)X
+1024(is,)X
+1127(each)X
+1305(service,)X
+1583(local)X
+1769(or)X
+1866(remote,)X
+2139(is)X
+2222(arranged)X
+2534(into)X
+2688(a)X
+2754(set)X
+2873(of)X
+2969(\256le-like)X
+3247(objects)X
+3503(collected)X
+3822(into)X
+3975(a)X
+555 4608(hierarchy)N
+880(called)X
+1093(the)X
+1212(name)X
+1407(space)X
+1607(of)X
+1695(the)X
+1814(server.)X
+2072(For)X
+2204(a)X
+2261(\256le)X
+2384(server,)X
+2622(this)X
+2758(is)X
+2832(a)X
+2889(trivial)X
+3101(requirement.)X
+3549(Other)X
+3752(services)X
+555 4704(must)N
+732(sometimes)X
+1095(be)X
+1192(more)X
+1378(imaginative.)X
+1817(For)X
+1949(instance,)X
+2253(a)X
+2310(printing)X
+2584(service)X
+2833(might)X
+3040(be)X
+3137(implemented)X
+3576(as)X
+3664(a)X
+3721(directory)X
+555 4800(in)N
+644(which)X
+867(processes)X
+1202(create)X
+1422(\256les)X
+1582(to)X
+1670(be)X
+1772(printed.)X
+2065(Other)X
+2274(examples)X
+2603(are)X
+2728(described)X
+3062(in)X
+3150(the)X
+3274(following)X
+3611(sections;)X
+3917(for)X
+555 4896(the)N
+673(moment,)X
+975(consider)X
+1267(just)X
+1402(a)X
+1458(set)X
+1567(of)X
+1654(ordinary)X
+1946(\256le)X
+2068(servers)X
+2316(distributed)X
+2678(around)X
+2921(the)X
+3039(network.)X
+555 5020(When)N
+768(a)X
+825(program)X
+1118(calls)X
+1286(a)X
+1343(Plan)X
+1505(9)X
+1565(service)X
+1813(\(using)X
+2033(mechanisms)X
+2449(inherent)X
+2732(in)X
+2814(the)X
+2932(network)X
+3215(and)X
+3351(outside)X
+3602(Plan)X
+3764(9)X
+3824(itself\))X
+555 5116(the)N
+686(program)X
+991(is)X
+1077(connected)X
+1436(to)X
+1531(the)X
+1662(root)X
+1824(of)X
+1924(the)X
+2055(name)X
+2262(space)X
+2474(of)X
+2574(the)X
+2705(service.)X
+3006(Using)X
+3230(the)X
+3361(protocol,)X
+3681(usually)X
+3944(as)X
+555 5212(mediated)N
+879(by)X
+988(the)X
+1115(local)X
+1300(operating)X
+1632(system)X
+1883(into)X
+2036(a)X
+2101(set)X
+2219(of)X
+2315(\256le-oriented)X
+2736(system)X
+2987(calls,)X
+3183(the)X
+3310(program)X
+3611(accesses)X
+3913(the)X
+555 5308(service)N
+803(by)X
+903(opening,)X
+1201(creating,)X
+1500(removing,)X
+1847(reading,)X
+2128(and)X
+2264(writing)X
+2515(\256les)X
+2668(in)X
+2750(the)X
+2868(name)X
+3062(space.)X
+555 5432(From)N
+750(the)X
+870(set)X
+981(of)X
+1070(services)X
+1351(available)X
+1663(on)X
+1765(the)X
+1885(network,)X
+2190(a)X
+2248(user)X
+2404(of)X
+2492(Plan)X
+2655(9)X
+2716(selects)X
+2951(those)X
+3141(desired:)X
+3416(a)X
+3473(\256le)X
+3596(server)X
+3814(where)X
+555 5528(personal)N
+853(\256les)X
+1012(reside,)X
+1250(perhaps)X
+1526(other)X
+1717(\256le)X
+1845(servers)X
+2099(where)X
+2322(data)X
+2482(is)X
+2561(kept,)X
+2745(or)X
+2837(a)X
+2898(departmental)X
+3342(\256le)X
+3469(server)X
+3691(where)X
+3913(the)X
+555 5624(software)N
+856(for)X
+974(a)X
+1034(group)X
+1245(project)X
+1492(is)X
+1569(being)X
+1771(written.)X
+2062(The)X
+2211(name)X
+2408(spaces)X
+2641(of)X
+2731(these)X
+2919(various)X
+3178(services)X
+3460(are)X
+3582(collected)X
+3895(and)X
+555 5720(joined)N
+781(to)X
+869(the)X
+993(user's)X
+1211(own)X
+1375(private)X
+1624(name)X
+1824(space)X
+2029(by)X
+2135(a)X
+2197(fundamental)X
+2624(Plan)X
+2792(9)X
+2858(operator,)X
+3172(called)X
+2 f
+3390(attach,)X
+1 f
+3649(that)X
+3795(joins)X
+3975(a)X
+555 5816(service's)N
+875(name)X
+1083(space)X
+1296(to)X
+1392(a)X
+1462(user's.)X
+1727(The)X
+1885(user's)X
+2110(name)X
+2317(space)X
+2529(is)X
+2615(formed)X
+2880(by)X
+2993(the)X
+3124(union)X
+3339(of)X
+3439(the)X
+3570(spaces)X
+3813(of)X
+3913(the)X
+
+5 p
+%%Page: 5 5
+0(Courier)xf 0 f
+10 s 0 xH 0 xS 0 f
+1 f
+2216 384(-)N
+2263(5)X
+2323(-)X
+555 672(services)N
+849(being)X
+1062(used.)X
+1284(The)X
+1444(local)X
+1635(name)X
+1844(space)X
+2058(is)X
+2146(assembled)X
+2515(by)X
+2630(the)X
+2763(local)X
+2954(operating)X
+3291(system)X
+3547(for)X
+3675(each)X
+3857(user,)X
+555 768(typically)N
+864(by)X
+973(the)X
+1100(terminal.)X
+1436(The)X
+1590(name)X
+1793(space)X
+2001(is)X
+2083(modi\256able)X
+2454(on)X
+2563(a)X
+2628(per-process)X
+3028(level,)X
+3232(although)X
+3540(in)X
+3630(practice)X
+3913(the)X
+555 864(name)N
+749(space)X
+948(is)X
+1021(assembled)X
+1375(at)X
+1453(log-in)X
+1664(time)X
+1826(and)X
+1962(shared)X
+2192(by)X
+2292(all)X
+2392(that)X
+2532(user's)X
+2744(processes.)X
+555 988(To)N
+678(log)X
+814(in)X
+910(to)X
+1006(the)X
+1138(system,)X
+1414(a)X
+1483(user)X
+1650(sits)X
+1789(at)X
+1880(a)X
+1949(terminal)X
+2249(and)X
+2398(instructs)X
+2702(it)X
+2779(which)X
+3008(\256le)X
+3143(server)X
+3373(to)X
+3468(connect)X
+3751(to.)X
+3886(The)X
+555 1084(terminal)N
+843(calls)X
+1011(the)X
+1130(server,)X
+1368(authenticates)X
+1807(the)X
+1925(user)X
+2079(\(see)X
+2229(below\),)X
+2492(and)X
+2628(loads)X
+2817(the)X
+2935(operating)X
+3258(system)X
+3500(from)X
+3676(the)X
+3794(server.)X
+555 1180(It)N
+627(then)X
+788(reads)X
+981(a)X
+1040(\256le,)X
+1185(called)X
+1400(the)X
+2 f
+1521(pro\256le,)X
+1 f
+1786(in)X
+1871(the)X
+1992(user's)X
+2207(personal)X
+2502(directory.)X
+2855(The)X
+3002(pro\256le)X
+3233(contains)X
+3522(commands)X
+3891(that)X
+555 1276(de\256ne)N
+777(what)X
+959(services)X
+1244(are)X
+1369(to)X
+1457(be)X
+1559(used)X
+1732(by)X
+1838(default)X
+2087(and)X
+2229(where)X
+2452(in)X
+2540(the)X
+2664(local)X
+2845(name)X
+3044(space)X
+3248(they)X
+3411(are)X
+3535(to)X
+3622(be)X
+3723(attached.)X
+555 1372(For)N
+696(example,)X
+1018(the)X
+1146(main)X
+1336(\256le)X
+1468(server)X
+1695(to)X
+1787(be)X
+1893(used)X
+2070(is)X
+2153(attached)X
+2451(to)X
+2543(the)X
+2671(root)X
+2830(of)X
+2927(the)X
+3055(local)X
+3240(name)X
+3443(space,)X
+0 f
+3671(/)X
+1 f
+(,)S
+3768(and)X
+3913(the)X
+555 1468(process)N
+816(\256le)X
+938(system)X
+1180(is)X
+1253(attached)X
+1541(to)X
+1623(the)X
+1741(directory)X
+0 f
+2051(/proc)X
+1 f
+(.)S
+2351(The)X
+2496(pro\256le)X
+2725(then)X
+2883(typically)X
+3183(starts)X
+3372(the)X
+3490(window)X
+3768(system.)X
+555 1592(Within)N
+813(each)X
+997(window)X
+1291(in)X
+1389(the)X
+1523(window)X
+1817(system)X
+2075(runs)X
+2249(a)X
+2321(command)X
+2673(interpreter)X
+3044(that)X
+3200(may)X
+3374(be)X
+3486(used)X
+3668(to)X
+3765(execute)X
+555 1688(commands)N
+949(locally,)X
+1234(using)X
+1454(\256le)X
+1603(names)X
+1855(interpreted)X
+2250(in)X
+2359(the)X
+2504(name)X
+2725(space)X
+2951(assembled)X
+3332(by)X
+3459(the)X
+3604(pro\256le.)X
+3900(For)X
+555 1784(computation-intensive)N
+1316(applications)X
+1748(such)X
+1940(as)X
+2052(compilation,)X
+2499(the)X
+2642(user)X
+2821(runs)X
+3004(a)X
+3085(command)X
+0 f
+3445(cpu)X
+1 f
+3633(that)X
+3797(selects)X
+555 1880(\(automatically)N
+1050(or)X
+1149(by)X
+1261(name\))X
+1494(a)X
+1562(CPU)X
+1749(server)X
+1977(to)X
+2070(run)X
+2208(commands.)X
+2626(After)X
+2827(typing)X
+0 f
+3062(cpu)X
+1 f
+(,)S
+3257(the)X
+3386(user)X
+3551(sees)X
+3716(a)X
+3783(regular)X
+555 1976(prompt)N
+812(from)X
+994(the)X
+1117(command)X
+1458(interpreter.)X
+1858(But)X
+1998(that)X
+2143(command)X
+2484(interpreter)X
+2844(is)X
+2922(running)X
+3196(on)X
+3301(the)X
+3424(CPU)X
+3604(server)X
+2 f
+3826(in)X
+3913(the)X
+555 2072(same)N
+745(name)X
+944(space\320even)X
+1371(the)X
+1493(same)X
+1682(current)X
+1942(directory\320as)X
+2402(the)X
+0 f
+2552(cpu)X
+2 f
+2720(command)X
+3056(itself.)X
+1 f
+3275(The)X
+3424(terminal)X
+3715(exports)X
+3975(a)X
+555 2168(description)N
+941(of)X
+1038(the)X
+1166(name)X
+1370(space)X
+1578(to)X
+1669(the)X
+1796(CPU)X
+1980(server,)X
+2226(which)X
+2451(then)X
+2618(assembles)X
+2972(an)X
+3077(identical)X
+3382(name)X
+3585(space,)X
+3813(so)X
+3913(the)X
+555 2264(customised)N
+940(view)X
+1121(of)X
+1213(the)X
+1336(system)X
+1583(assembled)X
+1942(by)X
+2047(the)X
+2170(terminal)X
+2462(is)X
+2540(the)X
+2663(same)X
+2853(as)X
+2945(that)X
+3090(seen)X
+3258(on)X
+3363(the)X
+3486(CPU)X
+3665(server.)X
+3926(\(A)X
+555 2360(description)N
+938(of)X
+1032(the)X
+1157(name)X
+1358(space)X
+1564(is)X
+1644(used)X
+1818(rather)X
+2033(than)X
+2198(the)X
+2323(name)X
+2524(space)X
+2730(itself)X
+2917(so)X
+3015(the)X
+3140(CPU)X
+3322(server)X
+3545(may)X
+3709(use)X
+3842(high-)X
+555 2456(speed)N
+766(links)X
+949(when)X
+1151(possible)X
+1441(rather)X
+1657(than)X
+1822(requiring)X
+2143(intervention)X
+2557(by)X
+2664(the)X
+2789(terminal.\))X
+3130(The)X
+0 f
+3282(cpu)X
+1 f
+3453(command)X
+3796(affects)X
+555 2552(only)N
+718(the)X
+837(performance)X
+1265(of)X
+1353(subsequent)X
+1730(commands;)X
+2120(it)X
+2185(has)X
+2313(nothing)X
+2577(to)X
+2659(do)X
+2759(with)X
+2921(the)X
+3039(services)X
+3318(available)X
+3628(or)X
+3715(how)X
+3873(they)X
+555 2648(are)N
+674(accessed.)X
+555 2772(Although)N
+879(there)X
+1062(is)X
+1137(a)X
+1195(large)X
+1378(catalogue)X
+1708(of)X
+1797(services)X
+2078(available)X
+2390(in)X
+2474(Plan)X
+2638(9,)X
+2720(including)X
+3044(the)X
+3164(service)X
+3414(that)X
+3556(\256nds)X
+3732(services,)X
+555 2868(a)N
+611(few)X
+752(suf\256ce)X
+986(to)X
+1068(illustrate)X
+1368(the)X
+1486(usage)X
+1689(and)X
+1825(possibilities)X
+2226(of)X
+2313(this)X
+2448(design.)X
+3 f
+555 3060(The)N
+708(Process)X
+987(File)X
+1136(System)X
+1 f
+555 3184(An)N
+682(example)X
+983(of)X
+1079(a)X
+1144(local)X
+1329(service)X
+1586(is)X
+1668(the)X
+1795(`process)X
+2091(\256le)X
+2221(system',)X
+2518(which)X
+2742(permits)X
+3010(examination)X
+3434(and)X
+3578(debugging)X
+3944(of)X
+555 3280(executing)N
+894(processes)X
+1229(through)X
+1505(a)X
+1568(\256le-oriented)X
+1987(interface.)X
+2336(It)X
+2412(is)X
+2492(related)X
+2738(to)X
+2827(Killian's)X
+3134(process)X
+3402(\256le)X
+3531(system)X
+3779([\(null\)])X
+555 3376(but)N
+677(its)X
+772(differences)X
+1150(exemplify)X
+1495(the)X
+1613(way)X
+1767(that)X
+1907(Plan)X
+2069(9)X
+2129(services)X
+2408(are)X
+2527(constructed.)X
+555 3500(The)N
+713(root)X
+875(of)X
+975(the)X
+1106(process)X
+1380(\256le)X
+1515(system)X
+1770(is)X
+1856(conventionally)X
+2365(attached)X
+2666(to)X
+2761(the)X
+2892(directory)X
+0 f
+3214(/proc)X
+1 f
+(.)S
+3526(\(Convention)X
+3958(is)X
+555 3596(important)N
+910(in)X
+1016(Plan)X
+1202(9;)X
+1308(although)X
+1632(the)X
+1774(name)X
+1992(space)X
+2215(may)X
+2396(be)X
+2515(assembled)X
+2892(willy-nilly,)X
+3292(many)X
+3513(programs)X
+3859(have)X
+555 3692(conventional)N
+998(names)X
+1232(built)X
+1407(in)X
+1497(that)X
+1645(require)X
+1901(the)X
+2027(name)X
+2229(space)X
+2436(to)X
+2526(have)X
+2706(a)X
+2770(certain)X
+3017(form.)X
+3241(It)X
+3318(doesn't)X
+3582(matter)X
+3815(which)X
+555 3788(server)N
+784(the)X
+914(program)X
+0 f
+1218(/bin/rc)X
+1 f
+1586(\(the)X
+1743(command)X
+2091(interpreter\))X
+2485(comes)X
+2722(from)X
+2909(but)X
+3042(it)X
+3117(must)X
+3303(have)X
+3486(that)X
+3637(name)X
+3842(to)X
+3935(be)X
+555 3884(accessible)N
+914(by)X
+1027(the)X
+1158(commands)X
+1538(that)X
+1691(call)X
+1839(on)X
+1951(it.\))X
+2074(After)X
+2276(attachment,)X
+2680(the)X
+2810(directory)X
+0 f
+3132(/proc)X
+1 f
+3404(itself)X
+3596(contains)X
+3895(one)X
+555 3980(subdirectory)N
+977(for)X
+1092(each)X
+1261(local)X
+1438(process)X
+1700(in)X
+1783(the)X
+1902(system,)X
+2165(with)X
+2328(name)X
+2522(equal)X
+2716(to)X
+2798(the)X
+2916(numerical)X
+3257(unique)X
+3495(identi\256er)X
+3804(of)X
+3891(that)X
+555 4076(process.)N
+865(\(Processes)X
+1233(running)X
+1511(on)X
+1620(the)X
+1747(remote)X
+1999(CPU)X
+2183(server)X
+2409(may)X
+2576(also)X
+2734(be)X
+2839(made)X
+3042(visible;)X
+3305(this)X
+3448(will)X
+3600(be)X
+3704(discussed)X
+555 4172(below.\))N
+828(Each)X
+1019(subdirectory)X
+1450(contains)X
+1747(a)X
+1813(set)X
+1932(of)X
+2029(\256les)X
+2192(that)X
+2341(implement)X
+2712(the)X
+2839(view)X
+3024(of)X
+3120(that)X
+3269(process.)X
+3579(For)X
+3719(example,)X
+0 f
+555 4268(/proc/77/mem)N
+1 f
+1165(contains)X
+1466(an)X
+1576(image)X
+1805(of)X
+1905(the)X
+2036(virtual)X
+2278(memory)X
+2578(of)X
+2678(process)X
+2952(number)X
+3230(77.)X
+3383(That)X
+3563(\256le)X
+3698(is)X
+3784(closely)X
+555 4364(related)N
+799(to)X
+886(the)X
+1009(\256les)X
+1167(in)X
+1254(Killian's)X
+1559(process)X
+1825(\256le)X
+1952(system,)X
+2219(but)X
+2346(unlike)X
+2571(Killian's,)X
+2896(Plan)X
+3063(9's)X
+0 f
+3185(/proc)X
+1 f
+3449(implements)X
+3846(other)X
+555 4460(functions)N
+874(through)X
+1144(other)X
+1330(\256les)X
+1484(rather)X
+1693(than)X
+1852(through)X
+2121(peculiar)X
+2400(operations)X
+2754(applied)X
+3010(to)X
+3092(a)X
+3148(single)X
+3359(\256le.)X
+3521(Here)X
+3698(is)X
+3771(a)X
+3827(list)X
+3944(of)X
+555 4556(the)N
+673(\256les)X
+826(provided)X
+1131(for)X
+1245(each)X
+1413(process.)X
+0 f
+555 4680(mem)N
+1 f
+755(The)X
+907(virtual)X
+1143(memory)X
+1437(of)X
+1531(the)X
+1656(process)X
+1924(image.)X
+2187(Offsets)X
+2445(in)X
+2533(the)X
+2657(\256le)X
+2785(correspond)X
+3168(to)X
+3256(virtual)X
+3491(addresses)X
+3825(in)X
+3913(the)X
+755 4776(process.)N
+0 f
+555 4900(ctl)N
+1 f
+755(Control)X
+1027(behaviour)X
+1375(of)X
+1469(the)X
+1594(processes.)X
+1969(Messages)X
+2308(sent)X
+2464(\(by)X
+2598(a)X
+0 f
+2661(write)X
+1 f
+2928(system)X
+3177(call\))X
+3347(to)X
+3436(this)X
+3578(\256le)X
+3707(cause)X
+3913(the)X
+755 4996(process)N
+1016(to)X
+1098(stop,)X
+1271(terminate,)X
+1614(resume)X
+1866(execution,)X
+2218(etc.)X
+0 f
+555 5120(text)N
+1 f
+755(The)X
+910(\256le)X
+1042(from)X
+1228(which)X
+1454(the)X
+1582(program)X
+1884(originated.)X
+2279(This)X
+2451(is)X
+2534(typically)X
+2843(used)X
+3019(by)X
+3128(a)X
+3193(debugger)X
+3521(to)X
+3612(examine)X
+3913(the)X
+755 5216(symbol)N
+1016(table)X
+1198(of)X
+1291(the)X
+1415(target)X
+1624(process,)X
+1911(but)X
+2039(is)X
+2118(in)X
+2205(all)X
+2310(respects)X
+2594(except)X
+2829(name)X
+3028(the)X
+3151(original)X
+3425(\256le;)X
+3574(thus)X
+3732(one)X
+3873(may)X
+755 5312(type)N
+913(`)X
+0 f
+940(/proc/77/text)X
+1 f
+(')S
+1611(to)X
+1693(the)X
+1811(command)X
+2147(interpreter)X
+2502(to)X
+2584(instantiate)X
+2933(the)X
+3051(program)X
+3343(afresh.)X
+0 f
+555 5436(note)N
+1 f
+755(Any)X
+927(process)X
+1202(with)X
+1378(suitable)X
+1660(permissions)X
+2075(may)X
+2246(write)X
+2444(the)X
+0 f
+2575(note)X
+1 f
+2800(\256le)X
+2935(of)X
+3035(another)X
+3309(process)X
+3583(to)X
+3678(send)X
+3858(it)X
+3935(an)X
+755 5532(asynchronous)N
+1237(message)X
+1550(for)X
+1685(interprocess)X
+2113(communication.)X
+2691(The)X
+2856(system)X
+3118(also)X
+3287(uses)X
+3465(this)X
+3620(\256le)X
+3762(to)X
+3864(send)X
+755 5628(\(poisoned\))N
+1118(messages)X
+1441(when)X
+1635(a)X
+1691(process)X
+1952(misbehaves,)X
+2366(for)X
+2480(example)X
+2772(divides)X
+3023(by)X
+3123(zero.)X
+
+6 p
+%%Page: 6 6
+0(Courier)xf 0 f
+10 s 0 xH 0 xS 0 f
+1 f
+2216 384(-)N
+2263(6)X
+2323(-)X
+0 f
+555 672(status)N
+1 f
+755 768(A)N
+838(\256xed-format)X
+9 s
+1262(ASCII)X
+10 s
+1474(representation)X
+1953(of)X
+2044(the)X
+2166(status)X
+2372(of)X
+2463(the)X
+2585(process.)X
+2890(It)X
+2963(includes)X
+3254(the)X
+3376(name)X
+3574(of)X
+3665(the)X
+3787(\256le)X
+3913(the)X
+755 864(process)N
+1016(was)X
+1161(executed)X
+1467(from,)X
+1663(the)X
+1781(CPU)X
+1956(time)X
+2118(it)X
+2182(has)X
+2309(consumed,)X
+2674(its)X
+2769(current)X
+3017(state,)X
+3204(etc.)X
+555 988(The)N
+0 f
+709(status)X
+1 f
+1026(\256le)X
+1157(illustrates)X
+1497(how)X
+1664(heterogeneity)X
+2130(and)X
+2275(portability)X
+2636(can)X
+2776(be)X
+2880(handled)X
+3162(by)X
+3270(a)X
+3334(\256le)X
+3464(server)X
+3689(model)X
+3917(for)X
+555 1084(system)N
+800(functions.)X
+1161(The)X
+1309(command)X
+0 f
+1647(cat)X
+1813(/proc/*/status)X
+1 f
+2507(presents)X
+2792(\(readably)X
+3118(but)X
+3242(somewhat)X
+3589(clumsily\))X
+3913(the)X
+555 1180(status)N
+765(of)X
+860(all)X
+968(processes)X
+1304(in)X
+1394(the)X
+1520(system;)X
+1792(in)X
+1882(fact)X
+2031(the)X
+2157(process)X
+2426(status)X
+2636(command)X
+0 f
+2980(ps)X
+1 f
+3104(is)X
+3185(just)X
+3328(a)X
+3391(reformatting)X
+3819(of)X
+3913(the)X
+9 s
+555 1276(ASCII)N
+10 s
+775(text)X
+927(so)X
+1030(gathered.)X
+1379(The)X
+1536(source)X
+1778(for)X
+0 f
+1904(ps)X
+1 f
+2032(is)X
+2117(a)X
+2185(page)X
+2369(long)X
+2543(and)X
+2691(is)X
+2775(completely)X
+3162(portable)X
+3456(across)X
+3688(machines.)X
+555 1372(Even)N
+780(when)X
+0 f
+1014(/proc)X
+1 f
+1314(contains)X
+1641(\256les)X
+1834(for)X
+1988(processes)X
+2356(on)X
+2496(several)X
+2784(heterogeneous)X
+3307(machines,)X
+3689(the)X
+3846(same)X
+555 1468(implementation)N
+1077(works.)X
+555 1592(Whether)N
+858(the)X
+982(functions)X
+1306(provided)X
+1617(by)X
+1723(the)X
+0 f
+1847(ctl)X
+1 f
+2017(\256le)X
+2145(should)X
+2383(instead)X
+2635(be)X
+2736(accessed)X
+3043(through)X
+3317(further)X
+3561(\256les\320)X
+0 f
+3799(stop)X
+1 f
+(,)S
+0 f
+555 1688(terminate)N
+1 f
+(,)S
+1032(etc.\320is)X
+1304(a)X
+1365(matter)X
+1595(of)X
+1687(taste.)X
+1899(We)X
+2036(chose)X
+2244(to)X
+2331(fold)X
+2485(all)X
+2590(the)X
+2713(true)X
+2862(control)X
+3113(operations)X
+3471(into)X
+3619(the)X
+0 f
+3741(ctl)X
+1 f
+3909(\256le)X
+555 1784(and)N
+691(provide)X
+956(the)X
+1074(more)X
+1259(data-intensive)X
+1729(functions)X
+2047(through)X
+2316(separate)X
+2600(\256les.)X
+555 1908(It)N
+629(is)X
+707(worth)X
+919(noting)X
+1148(that)X
+1293(the)X
+1416(services)X
+0 f
+1700(/proc)X
+1 f
+1965(provides,)X
+2286(although)X
+2591(varied,)X
+2837(do)X
+2941(not)X
+3067(strain)X
+3269(the)X
+3391(notion)X
+3619(of)X
+3710(a)X
+3770(process)X
+555 2004(as)N
+645(a)X
+704(\256le.)X
+869(For)X
+1003(example,)X
+1318(it)X
+1385(is)X
+1461(not)X
+1586(possible)X
+1871(to)X
+1956(terminate)X
+2282(a)X
+2341(process)X
+2605(by)X
+2708(attempting)X
+3073(to)X
+3157(remove)X
+3420(its)X
+3517(process)X
+3780(\256le)X
+3904(nor)X
+555 2100(is)N
+646(it)X
+728(possible)X
+1028(to)X
+1127(start)X
+1302(a)X
+1375(new)X
+1546(process)X
+1824(by)X
+1941(creating)X
+2237(a)X
+2310(process)X
+2588(\256le.)X
+2767(The)X
+2929(\256les)X
+3099(give)X
+3274(an)X
+3387(active)X
+3616(view)X
+3809(of)X
+3913(the)X
+555 2196(processes,)N
+904(but)X
+1027(they)X
+1186(do)X
+1287(not)X
+1410(literally)X
+1680(represent)X
+1996(them.)X
+2217(This)X
+2379(distinction)X
+2736(is)X
+2809(important)X
+3140(when)X
+3334(designing)X
+3665(services)X
+3944(as)X
+555 2292(\256le)N
+677(systems.)X
+3 f
+555 2484(The)N
+708(Window)X
+1016(System)X
+1 f
+555 2608(In)N
+644(Plan)X
+808(9,)X
+890(user)X
+1046(programs,)X
+1391(as)X
+1480(well)X
+1640(as)X
+1729(specialised)X
+2103(stand-alone)X
+2495(servers,)X
+2765(may)X
+2925(provide)X
+3192(\256le)X
+3316(service.)X
+3606(The)X
+3753(window)X
+555 2704(system)N
+799(is)X
+874(an)X
+972(example)X
+1266(of)X
+1355(such)X
+1524(a)X
+1581(program;)X
+1896(one)X
+2033(of)X
+2121(Plan)X
+2284(9's)X
+2403(most)X
+2579(unusual)X
+2849(aspects)X
+3102(is)X
+3176(that)X
+3317(the)X
+3436(window)X
+3715(system)X
+3958(is)X
+555 2800(implemented)N
+993(as)X
+1080(a)X
+1136(user-level)X
+1473(\256le)X
+1595(server.)X
+555 2924(The)N
+710(window)X
+998(system)X
+1250(is)X
+1333(a)X
+1399(server)X
+1626(that)X
+1776(presents)X
+2068(a)X
+2133(\256le)X
+0 f
+2264(/dev/cons)X
+1 f
+(,)S
+2745(similar)X
+2996(to)X
+3087(the)X
+0 f
+3214(/dev/tty)X
+1 f
+3627(or)X
+0 f
+3723(CON:)X
+1 f
+3944(of)X
+555 3020(other)N
+745(systems,)X
+1043(to)X
+1130(the)X
+1252(client)X
+1454(processes)X
+1786(running)X
+2059(in)X
+2145(its)X
+2244(windows.)X
+2597(Because)X
+2889(it)X
+2957(controls)X
+3239(all)X
+3343(I/O)X
+3474(activities)X
+3787(on)X
+3891(that)X
+555 3116(\256le,)N
+713(it)X
+793(can)X
+941(arrange)X
+1218(that)X
+1373(each)X
+1556(window's)X
+1907(group)X
+2129(of)X
+2231(processes)X
+2574(sees)X
+2743(a)X
+2814(private)X
+0 f
+3072(/dev/cons)X
+1 f
+(.)S
+3579(When)X
+3806(a)X
+3877(new)X
+555 3212(window)N
+849(is)X
+938(made,)X
+1168(the)X
+1302(window)X
+1596(system)X
+1854(allocates)X
+2171(a)X
+2243(new)X
+0 f
+2413(/dev/cons)X
+1 f
+2881(\256le,)X
+3039(puts)X
+3207(it)X
+3286(in)X
+3383(a)X
+3454(new)X
+3623(name)X
+3832(space)X
+555 3308(\(otherwise)N
+929(the)X
+1062(same)X
+1262(as)X
+1364(its)X
+1473(own\))X
+1672(for)X
+1800(the)X
+1932(new)X
+2100(client,)X
+2332(and)X
+2482(begins)X
+2725(a)X
+2795(client)X
+3007(process)X
+3282(in)X
+3378(that)X
+3532(window.)X
+3864(That)X
+555 3404(process)N
+828(connects)X
+1141(the)X
+1271(standard)X
+1575(input)X
+1771(and)X
+1919(output)X
+2155(channels)X
+2468(to)X
+0 f
+2562(/dev/cons)X
+1 f
+3026(using)X
+3231(the)X
+3361(normal)X
+3620(\256le)X
+3753(opening)X
+555 3500(system)N
+805(call)X
+949(and)X
+1093(executes)X
+1398(a)X
+1462(command)X
+1806(interpreter.)X
+2209(When)X
+2429(the)X
+2555(command)X
+2899(interpreter)X
+3262(prints)X
+3472(a)X
+3536(prompt,)X
+3815(it)X
+3887(will)X
+555 3596(therefore)N
+866(be)X
+962(written)X
+1209(to)X
+0 f
+1291(/dev/cons)X
+1 f
+1743(and)X
+1879(appear)X
+2114(in)X
+2196(the)X
+2314(appropriate)X
+2700(window.)X
+555 3720(It)N
+627(is)X
+703(instructive)X
+1064(to)X
+1148(compare)X
+1447(this)X
+1584(structure)X
+1887(to)X
+1971(other)X
+2158(operating)X
+2483(systems.)X
+2798(Most)X
+2984(operating)X
+3309(systems)X
+3584(provide)X
+3851(a)X
+3909(\256le)X
+555 3816(like)N
+0 f
+699(/dev/cons)X
+1 f
+1155(that)X
+1299(is)X
+1375(an)X
+1474(alias)X
+1644(for)X
+1761(the)X
+1882(terminal)X
+2172(connected)X
+2521(to)X
+2606(a)X
+2665(process.)X
+2969(A)X
+3050(process)X
+3314(that)X
+3457(opens)X
+3667(the)X
+3788(special)X
+555 3912(\256le)N
+682(accesses)X
+980(the)X
+1103(terminal)X
+1395(it)X
+1464(is)X
+1542(running)X
+1816(on)X
+1921(without)X
+2190(knowing)X
+2495(the)X
+2618(terminal's)X
+2968(precise)X
+3221(name.)X
+3460(Since)X
+3663(the)X
+3786(alias)X
+3958(is)X
+555 4008(usually)N
+808(provided)X
+1115(by)X
+1217(special)X
+1462(arrangement)X
+1886(in)X
+1970(the)X
+2090(operating)X
+2415(system,)X
+2679(it)X
+2745(can)X
+2879(be)X
+2977(dif\256cult)X
+3252(for)X
+3368(a)X
+3426(window)X
+3706(system)X
+3949(to)X
+555 4104(guarantee)N
+891(that)X
+1033(its)X
+1130(client)X
+1330(processes)X
+1660(can)X
+1794(access)X
+2022(their)X
+2191(window)X
+2471(through)X
+2742(this)X
+2879(\256le.)X
+3043(This)X
+3207(issue)X
+3389(is)X
+3464(handled)X
+3740(easily)X
+3949(in)X
+555 4200(Plan)N
+726(9)X
+795(by)X
+904(inverting)X
+1222(the)X
+1349(problem.)X
+1685(A)X
+1772(set)X
+1890(of)X
+1986(processes)X
+2323(in)X
+2414(a)X
+2479(window)X
+2766(shares)X
+2996(a)X
+3060(name)X
+3262(space)X
+3469(and)X
+3613(in)X
+3703(particular)X
+0 f
+555 4296(/dev/cons)N
+1 f
+(,)S
+1032(so)X
+1128(by)X
+1233(multiplexing)X
+0 f
+1666(/dev/cons)X
+1 f
+2123(and)X
+2264(forcing)X
+2521(all)X
+2626(textual)X
+2869(input)X
+3058(and)X
+3199(output)X
+3428(to)X
+3514(go)X
+3618(through)X
+3891(that)X
+555 4392(\256le)N
+677(the)X
+795(window)X
+1073(system)X
+1315(can)X
+1447(simulate)X
+1738(the)X
+1856(expected)X
+2162(properties)X
+2503(of)X
+2590(the)X
+2708(\256le.)X
+555 4516(The)N
+704(window)X
+986(system)X
+1232(serves)X
+1456(several)X
+1707(\256les,)X
+1883(all)X
+1986(conventionally)X
+2485(attached)X
+2776(to)X
+2861(the)X
+2982(directory)X
+3295(of)X
+3385(I/O)X
+3515(devices,)X
+0 f
+3799(/dev)X
+1 f
+(.)S
+555 4612(These)N
+779(include)X
+0 f
+1047(cons)X
+1 f
+(,)S
+1291(the)X
+1421(port)X
+1582(for)X
+9 s
+1706(ASCII)X
+10 s
+1926(I/O;)X
+0 f
+2087(mouse)X
+1 f
+(,)S
+2379(a)X
+2447(\256le)X
+2581(that)X
+2733(reports)X
+2988(the)X
+3118(position)X
+3406(of)X
+3504(the)X
+3633(mouse;)X
+3895(and)X
+0 f
+555 4708(bitblt)N
+1 f
+(,)S
+893(which)X
+1119(may)X
+1287(be)X
+1393(written)X
+1650(messages)X
+1983(to)X
+2075(execute)X
+2350(bitmap)X
+2601(graphics)X
+2902(primitives.)X
+3295(Much)X
+3511(as)X
+3607(the)X
+3734(different)X
+0 f
+555 4804(cons)N
+1 f
+795(\256les)X
+976(keep)X
+1176(separate)X
+1488(clients')X
+1772(output)X
+2024(in)X
+2134(separate)X
+2446(windows,)X
+2802(the)X
+0 f
+2947(mouse)X
+1 f
+3234(and)X
+0 f
+3397(bitblt)X
+1 f
+3732(\256les)X
+3912(are)X
+555 4900(implemented)N
+1005(by)X
+1117(the)X
+1246(window)X
+1535(system)X
+1788(in)X
+1881(a)X
+1948(way)X
+2113(that)X
+2264(keeps)X
+2478(the)X
+2607(various)X
+2874(clients)X
+3114(independent.)X
+3577(For)X
+3719(example,)X
+555 4996(when)N
+754(a)X
+815(client)X
+1018(process)X
+1284(in)X
+1371(a)X
+1432(window)X
+1715(writes)X
+1936(a)X
+1996(message)X
+2292(\(to)X
+2405(the)X
+0 f
+2527(bitblt)X
+1 f
+2839(\256le\))X
+2992(to)X
+3078(clear)X
+3259(the)X
+3381(screen,)X
+3631(the)X
+3753(window)X
+555 5092(system)N
+798(clears)X
+1007(only)X
+1170(that)X
+1311(window.)X
+1630(All)X
+1753(graphics)X
+2046(sent)X
+2196(to)X
+2278(partially)X
+2565(or)X
+2652(totally)X
+2876(obscured)X
+3186(windows)X
+3495(is)X
+3568(maintained)X
+3944(as)X
+555 5188(a)N
+611(bitmap)X
+853(layer,)X
+1054(in)X
+1136(memory)X
+1423(private)X
+1666(to)X
+1748(the)X
+1866(window)X
+2144(system.)X
+2406([\(null\)])X
+2658(The)X
+2803(clients)X
+3032(are)X
+3151(oblivious)X
+3468(of)X
+3555(one)X
+3691(another.)X
+555 5312(Since)N
+758(the)X
+881(window)X
+1164(system)X
+1411(is)X
+1489(implemented)X
+1931(entirely)X
+2200(at)X
+2282(user)X
+2440(level)X
+2620(with)X
+2786(\256le)X
+2912(and)X
+3052(name)X
+3250(space)X
+3453(operations,)X
+3831(it)X
+3899(can)X
+555 5408(be)N
+672(run)X
+820(recursively:)X
+1240(it)X
+1324(may)X
+1502(be)X
+1618(a)X
+1694(client)X
+1912(of)X
+2019(itself.)X
+2259(The)X
+2424(window)X
+2722(system)X
+2984(functions)X
+3322(by)X
+3442(opening)X
+3740(the)X
+3878(\256les)X
+0 f
+555 5504(/dev/cons)N
+1 f
+(,)S
+0 f
+1032(/dev/bitblt)X
+1 f
+(,)S
+1605(etc.,)X
+1764(as)X
+1856(provided)X
+2166(by)X
+2270(the)X
+2392(operating)X
+2719(system,)X
+2985(and)X
+3125(reproduces\320multiplexes\320)X
+555 5600(their)N
+730(functionality)X
+1167(among)X
+1413(its)X
+1516(clients.)X
+1793(Therefore,)X
+2159(if)X
+2236(a)X
+2300(fresh)X
+2489(instantiation)X
+2912(of)X
+3007(the)X
+3133(window)X
+3419(system)X
+3669(is)X
+3750(run)X
+3885(in)X
+3975(a)X
+555 5696(window,)N
+873(it)X
+957(will)X
+1121(behave)X
+1389(normally,)X
+1738(multiplexing)X
+2 f
+2186(its)X
+0 f
+2314(/dev/cons)X
+1 f
+2786(and)X
+2942(other)X
+3147(\256les)X
+3320(for)X
+2 f
+3454(its)X
+1 f
+3581(clients.)X
+3869(This)X
+555 5792(recursion)N
+875(can)X
+1008(be)X
+1104(used)X
+1271(pro\256tably)X
+1602(to)X
+1684(debug)X
+1900(a)X
+1956(new)X
+2110(window)X
+2388(system)X
+2630(in)X
+2712(a)X
+2768(window)X
+3046(or)X
+3133(to)X
+3215(multiplex)X
+3541(the)X
+3659(connection)X
+
+7 p
+%%Page: 7 7
+0(Courier)xf 0 f
+10 s 0 xH 0 xS 0 f
+1 f
+2216 384(-)N
+2263(7)X
+2323(-)X
+555 672(to)N
+638(a)X
+695(CPU)X
+871(server.)X
+1109([\(null\)])X
+1361(Since)X
+1559(the)X
+1677(window)X
+1955(system)X
+2197(has)X
+2324(no)X
+2424(bitmap)X
+2666(graphics)X
+2958(code\320all)X
+3290(its)X
+3385(graphics)X
+3677(operations)X
+555 768(are)N
+678(executed)X
+988(by)X
+1092(writing)X
+1347(standard)X
+1642(messages)X
+1968(to)X
+2053(a)X
+2112(\256le\320)X
+2317(the)X
+2438(window)X
+2719(system)X
+2964(may)X
+3125(be)X
+3224(run)X
+3354(on)X
+3457(any)X
+3596(machine)X
+3891(that)X
+555 864(has)N
+0 f
+682(/dev/bitblt)X
+1 f
+1230(in)X
+1312(its)X
+1407(name)X
+1601(space,)X
+1820(including)X
+2142(the)X
+2260(CPU)X
+2435(server.)X
+0 f
+555 1056(CPU)N
+3 f
+719(Command)X
+1 f
+555 1180(The)N
+0 f
+705(cpu)X
+1 f
+873(command)X
+1213(connects)X
+1518(from)X
+1698(a)X
+1758(terminal)X
+2049(to)X
+2135(a)X
+2195(CPU)X
+2374(server)X
+2595(using)X
+2792(a)X
+2852(full-duplex)X
+3232(network)X
+3519(connection)X
+3895(and)X
+555 1276(runs)N
+726(a)X
+795(setup)X
+997(process)X
+1271(there.)X
+1505(The)X
+1663(terminal)X
+1963(and)X
+2112(CPU)X
+2300(processes)X
+2641(exchange)X
+2978(information)X
+3389(about)X
+3599(the)X
+3729(user)X
+3895(and)X
+555 1372(name)N
+771(space,)X
+1012(and)X
+1170(then)X
+1350(the)X
+1490(terminal-resident)X
+2080(process)X
+2363(becomes)X
+2686(a)X
+2764(user-level)X
+3123(\256le)X
+3267(server)X
+3506(that)X
+3667(makes)X
+3913(the)X
+555 1468(terminal's)N
+910(private)X
+1163(\256les)X
+1326(visible)X
+1569(from)X
+1755(the)X
+1883(CPU)X
+2068(server.)X
+2335(\(At)X
+2472(the)X
+2600(time)X
+2772(of)X
+2869(writing,)X
+3150(the)X
+3278(CPU)X
+3463(server)X
+3689(builds)X
+3913(the)X
+555 1564(name)N
+752(space)X
+954(by)X
+1056(re-executing)X
+1480(the)X
+1600(user's)X
+1814(pro\256le;)X
+2067(a)X
+2125(version)X
+2383(being)X
+2583(designed)X
+2890(will)X
+3036(export)X
+3263(the)X
+3383(name)X
+3579(space)X
+3780(using)X
+3975(a)X
+555 1660(special)N
+816(terminal-resident)X
+1402(server)X
+1637(that)X
+1795(can)X
+1945(be)X
+2059(queried)X
+2338(to)X
+2438(recover)X
+2718(the)X
+2854(terminal's)X
+3217(name)X
+3429(space.\))X
+3693(The)X
+3856(CPU)X
+555 1756(process)N
+827(makes)X
+1063(a)X
+1130(few)X
+1282(adjustments)X
+1695(to)X
+1788(the)X
+1917(name)X
+2122(space,)X
+2352(such)X
+2529(as)X
+2626(making)X
+2896(the)X
+3024(\256le)X
+0 f
+3156(/dev/cons)X
+1 f
+3618(on)X
+3728(the)X
+3856(CPU)X
+555 1852(server)N
+2 f
+780(be)X
+884(the)X
+1010(same)X
+1203(\256le)X
+1329(as)X
+1428(on)X
+1535(the)X
+1660(terminal,)X
+1 f
+1978(perhaps)X
+2255(making)X
+2522(both)X
+2691(the)X
+2816(local)X
+2999(and)X
+3142(remote)X
+3392(process)X
+3660(\256le)X
+3789(system)X
+555 1948(visible)N
+802(in)X
+0 f
+898(/proc)X
+1 f
+(,)S
+1192(and)X
+1342(begins)X
+1585(a)X
+1655(command)X
+2005(interpreter.)X
+2414(The)X
+2573(command)X
+2922(interpreter)X
+3290(then)X
+3461(reads)X
+3664(commands)X
+555 2044(from,)N
+760(and)X
+905(prints)X
+1116(results)X
+1354(on,)X
+1483(its)X
+1587(\256le)X
+0 f
+1717(/dev/cons)X
+1 f
+(,)S
+2197(which)X
+2421(is)X
+2502(connected)X
+2856(through)X
+3133(the)X
+3259(terminal)X
+3554(process)X
+3823(to)X
+3913(the)X
+555 2140(appropriate)N
+944(window)X
+1225(\(for)X
+1369(example\))X
+1691(on)X
+1794(the)X
+1915(terminal.)X
+2245(Graphics)X
+2557(programs)X
+2882(such)X
+3051(as)X
+3140(bitmap)X
+3384(editors)X
+3624(also)X
+3775(may)X
+3935(be)X
+555 2236(executed)N
+866(on)X
+971(the)X
+1094(CPU)X
+1274(server)X
+1496(since)X
+1686(their)X
+1858(de\256nition)X
+2189(is)X
+2267(entirely)X
+2537(based)X
+2745(on)X
+2850(I/O)X
+2982(to)X
+3069(\256les)X
+3227(`served')X
+3516(by)X
+3621(the)X
+3744(terminal)X
+555 2332(for)N
+669(the)X
+787(CPU)X
+962(server.)X
+1219(The)X
+1364(connection)X
+1736(to)X
+1818(the)X
+1936(CPU)X
+2111(server)X
+2328(and)X
+2464(back)X
+2636(again)X
+2830(is)X
+2903(utterly)X
+3132(transparent.)X
+555 2456(This)N
+730(connection)X
+1115(raises)X
+1331(the)X
+1462(issue)X
+1655(of)X
+1755(heterogeneity:)X
+2247(the)X
+2378(CPU)X
+2566(server)X
+2796(and)X
+2944(the)X
+3074(terminal)X
+3373(may)X
+3543(be,)X
+3671(and)X
+3819(in)X
+3913(the)X
+555 2552(current)N
+825(system)X
+1089(are,)X
+1250(different)X
+1569(types)X
+1779(of)X
+1887(processors.)X
+2307(There)X
+2536(are)X
+2676(two)X
+2837(distinct)X
+3113(problems:)X
+3474(binary)X
+3720(data)X
+3895(and)X
+555 2648(executable)N
+923(code.)X
+1139(Binary)X
+1381(data)X
+1539(can)X
+1675(be)X
+1774(handled)X
+2051(two)X
+2194(ways:)X
+2404(by)X
+2507(making)X
+2770(it)X
+2837(not)X
+2962(binary)X
+3190(or)X
+3280(by)X
+3383(strictly)X
+3628(de\256ning)X
+3913(the)X
+555 2744(format)N
+802(of)X
+902(the)X
+1033(data)X
+1200(at)X
+1291(the)X
+1422(byte)X
+1593(level.)X
+1822(The)X
+1980(former)X
+2232(is)X
+2318(exempli\256ed)X
+2729(by)X
+2842(the)X
+0 f
+2973(status)X
+1 f
+3294(\256le)X
+3429(in)X
+0 f
+3523(/proc)X
+1 f
+(,)S
+3815(which)X
+555 2840(enables)N
+818(programs)X
+1143(to)X
+1227(examine,)X
+1541(transparently)X
+1982(and)X
+2120(portably,)X
+2429(the)X
+2549(status)X
+2753(of)X
+2842(remote)X
+3086(processes.)X
+3455(Another)X
+3739(example)X
+555 2936(is)N
+648(the)X
+786(\256le,)X
+948(provided)X
+1273(by)X
+1393(the)X
+1531(terminal's)X
+1896(operating)X
+2239(system,)X
+0 f
+2521(/dev/time)X
+1 f
+(.)S
+3033(This)X
+3215(is)X
+3308(a)X
+3384(\256xed-format)X
+9 s
+3823(ASCII)X
+10 s
+555 3032(representation)N
+1040(of)X
+1137(the)X
+1265(number)X
+1540(of)X
+1637(seconds)X
+1921(since)X
+2116(the)X
+2244(epoch)X
+2466(that)X
+2616(serves)X
+2847(as)X
+2944(a)X
+3010(time)X
+3182(base)X
+3355(for)X
+0 f
+3479(make)X
+1 f
+3701(and)X
+3846(other)X
+555 3128(programs.)N
+908([\(null\)])X
+1170(Processes)X
+1512(on)X
+1622(the)X
+1750(CPU)X
+1935(server)X
+2162(get)X
+2290(their)X
+2467(time)X
+2639(base)X
+2811(from)X
+2996(the)X
+3123(terminal,)X
+3439(thereby)X
+3709(obviating)X
+555 3224(problems)N
+873(of)X
+960(distributed)X
+1322(clocks.)X
+555 3348(For)N
+705(\256les)X
+877(that)X
+1036(are)X
+1174(I/O)X
+1320(intensive,)X
+1668(such)X
+1854(as)X
+0 f
+1960(/dev/bitblt)X
+1 f
+(,)S
+2547(the)X
+2684(overhead)X
+3018(of)X
+3124(an)X
+9 s
+3237(ASCII)X
+10 s
+3464(interface)X
+3785(can)X
+3935(be)X
+555 3444(prohibitive.)N
+967(In)X
+1055(Plan)X
+1218(9,)X
+1299(such)X
+1467(\256les)X
+1621(therefore)X
+1933(accept)X
+2160(a)X
+2217(binary)X
+2443(format)X
+2678(in)X
+2761(which)X
+2977(the)X
+3095(byte)X
+3253(order)X
+3443(is)X
+3516(prede\256ned,)X
+3895(and)X
+555 3540(programs)N
+895(that)X
+1052(access)X
+1295(the)X
+1430(\256les)X
+1600(use)X
+1744(portable)X
+2044(libraries)X
+2344(that)X
+2500(make)X
+2710(no)X
+2826(assumptions)X
+3257(about)X
+3471(the)X
+3605(order.)X
+3851(Thus)X
+0 f
+555 3636(/dev/bitblt)N
+1 f
+1108(is)X
+1186(usable)X
+1416(from)X
+1597(any)X
+1737(machine,)X
+2053(not)X
+2179(just)X
+2318(the)X
+2440(terminal.)X
+2771(This)X
+2937(principle)X
+3246(is)X
+3323(used)X
+3494(throughout)X
+3869(Plan)X
+555 3732(9.)N
+655(For)X
+786(instance,)X
+1089(the)X
+1207(format)X
+1441(of)X
+1528(the)X
+1646(compilers')X
+2009(object)X
+2225(\256les)X
+2378(and)X
+2514(libraries)X
+2797(is)X
+2870(similarly)X
+3174(de\256ned,)X
+3450(which)X
+3666(means)X
+3891(that)X
+555 3828(object)N
+771(\256les)X
+924(are)X
+1043(independent)X
+1455(of)X
+1542(the)X
+1660(type)X
+1818(of)X
+1905(the)X
+2023(CPU)X
+2198(that)X
+2338(compiled)X
+2656(them.)X
+555 3952(Having)N
+813(different)X
+1112(formats)X
+1379(of)X
+1468(executable)X
+1834(binaries)X
+2109(is)X
+2183(a)X
+2240(thornier)X
+2515(problem,)X
+2823(and)X
+2960(Plan)X
+3123(9)X
+3184(solves)X
+3405(it)X
+3470(adequately)X
+3839(if)X
+3909(not)X
+555 4048(gracefully.)N
+943(Directories)X
+1322(of)X
+1411(executable)X
+1777(binaries)X
+2053(are)X
+2174(named)X
+2410(appropriately:)X
+0 f
+2882(/mips/bin)X
+1 f
+(,)S
+0 f
+3356(/68020/bin)X
+1 f
+(,)S
+3877(etc.,)X
+555 4144(and)N
+701(a)X
+767(program)X
+1069(may)X
+1237(ascertain,)X
+1573(through)X
+1852(a)X
+1918(special)X
+2171(server,)X
+2418(what)X
+2604(CPU)X
+2789(type)X
+2957(it)X
+3031(is)X
+3114(running)X
+3392(on.)X
+3541(A)X
+3628(program,)X
+3949(in)X
+555 4240(particular)N
+898(the)X
+0 f
+1031(cpu)X
+1 f
+1210(command,)X
+1581(may)X
+1754(therefore)X
+2079(attach)X
+2305(the)X
+2437(appropriate)X
+2837(directory)X
+3161(to)X
+3257(the)X
+3389(conventional)X
+3837(name)X
+0 f
+555 4336(/bin)N
+1 f
+771(so)X
+866(that)X
+1010(when)X
+1208(a)X
+1268(program)X
+1564(runs,)X
+1746(say,)X
+0 f
+1897(/bin/rc)X
+1 f
+(,)S
+2277(the)X
+2399(appropriate)X
+2788(\256le)X
+2913(is)X
+2989(found.)X
+3239(Although)X
+3564(this)X
+3702(is)X
+3778(a)X
+3837(fairly)X
+555 4432(clumsy)N
+811(solution,)X
+1113(it)X
+1182(works)X
+1403(well)X
+1565(in)X
+1651(practice.)X
+1970(The)X
+2119(various)X
+2379(object)X
+2599(\256les)X
+2756(and)X
+2896(compilers)X
+3236(use)X
+3367(distinct)X
+3626(formats)X
+3895(and)X
+555 4528(naming)N
+833(conventions,)X
+1278(which)X
+1512(makes)X
+1755(cross-compilation)X
+2367(painless,)X
+2683(at)X
+2779(least)X
+2964(once)X
+3154(automated)X
+3525(by)X
+0 f
+3642(make)X
+1 f
+3871(or)X
+3975(a)X
+555 4624(similar)N
+797(program.)X
+1109([\(null\)])X
+3 f
+555 4816(Security)N
+1 f
+555 4940(Plan)N
+721(9)X
+785(does)X
+956(not)X
+1081(address)X
+1345(security)X
+1622(issues)X
+1836(directly,)X
+2124(but)X
+2249(some)X
+2441(of)X
+2531(its)X
+2629(aspects)X
+2884(are)X
+3006(relevant)X
+3288(to)X
+3373(the)X
+3494(topic.)X
+3717(Breaking)X
+555 5036(the)N
+684(\256le)X
+817(server)X
+1045(away)X
+1246(from)X
+1433(the)X
+1562(CPU)X
+1747(server)X
+1974(enhances)X
+2299(the)X
+2427(possibilities)X
+2838(for)X
+2962(security.)X
+3286(As)X
+3405(the)X
+3533(\256le)X
+3665(server)X
+3892(is)X
+3975(a)X
+555 5132(separate)N
+846(machine)X
+1145(that)X
+1292(can)X
+1431(only)X
+1600(be)X
+1703(accessed)X
+2012(over)X
+2182(the)X
+2307(network)X
+2597(by)X
+2704(the)X
+2829(standard)X
+3127(protocol,)X
+3440(and)X
+3582(therefore)X
+3899(can)X
+555 5228(only)N
+722(serve)X
+917(\256les,)X
+1095(it)X
+1164(cannot)X
+1403(run)X
+1535(programs.)X
+1903(Many)X
+2115(security)X
+2394(issues)X
+2610(are)X
+2734(resolved)X
+3030(by)X
+3134(the)X
+3256(simple)X
+3493(observation)X
+3891(that)X
+555 5324(the)N
+685(CPU)X
+872(server)X
+1101(and)X
+1249(\256le)X
+1383(server)X
+1612(communicate)X
+2076(using)X
+2280(a)X
+2347(rigorously)X
+2707(controlled)X
+3063(interface)X
+3376(through)X
+3656(which)X
+3883(it)X
+3958(is)X
+555 5420(impossible)N
+921(to)X
+1003(gain)X
+1161(special)X
+1404(privileges.)X
+555 5544(Of)N
+670(course,)X
+930(certain)X
+1179(administrative)X
+1667(functions)X
+1995(must)X
+2180(be)X
+2286(performed)X
+2651(on)X
+2761(the)X
+2889(\256le)X
+3021(server,)X
+3268(but)X
+3399(these)X
+3593(are)X
+3721(available)X
+555 5640(only)N
+728(through)X
+1008(a)X
+1075(special)X
+1329(command)X
+1676(interface)X
+1989(accessible)X
+2346(only)X
+2518(on)X
+2628(the)X
+2756(console)X
+3031(and)X
+3177(hence)X
+3395(subject)X
+3652(to)X
+3744(physical)X
+555 5736(security.)N
+873(Moreover,)X
+1234(that)X
+1378(interface)X
+1684(is)X
+1760(for)X
+1877(administration)X
+2362(only.)X
+2567(For)X
+2701(example,)X
+3016(it)X
+3083(permits)X
+3346(making)X
+3609(backups)X
+3895(and)X
+555 5832(creating)N
+835(and)X
+972(removing)X
+1300(\256les,)X
+1474(but)X
+1597(it)X
+1662(does)X
+1829(not)X
+1951(permit)X
+2180(reading)X
+2441(\256les)X
+2594(or)X
+2681(changing)X
+2995(their)X
+3162(permissions.)X
+2 f
+3604(The)X
+3744(contents)X
+
+8 p
+%%Page: 8 8
+0(Courier)xf 0 f
+10 s 0 xH 0 xS 0 f
+2 f
+1 f
+2216 384(-)N
+2263(8)X
+2323(-)X
+2 f
+555 672(of)N
+644(a)X
+711(\256le)X
+836(with)X
+1000(read)X
+1174(permission)X
+1552(for)X
+1672(only)X
+1837(its)X
+1939(owner)X
+2166(will)X
+2312(not)X
+2441(be)X
+2544(divulged)X
+2847(by)X
+2950(the)X
+3075(\256le)X
+3200(server)X
+3428(to)X
+3516(any)X
+3658(other)X
+3853(user,)X
+555 768(even)N
+723(the)X
+841(administrator.)X
+1 f
+555 892(Of)N
+665(course,)X
+920(this)X
+1059(begs)X
+1230(the)X
+1352(question)X
+1647(of)X
+1738(how)X
+1900(a)X
+1960(user)X
+2118(proves)X
+2356(who)X
+2518(he)X
+2618(or)X
+2709(she)X
+2840(is.)X
+2957(At)X
+3061(the)X
+3183(moment,)X
+3489(we)X
+3607(use)X
+3738(a)X
+3798(simple)X
+555 988(authentication)N
+1042(manager)X
+1352(on)X
+1465(the)X
+1596(Datakit)X
+1865(network)X
+2161(itself,)X
+2374(so)X
+2478(that)X
+2631(when)X
+2838(a)X
+2907(user)X
+3074(logs)X
+3240(in)X
+3335(from)X
+3524(a)X
+3593(terminal,)X
+3913(the)X
+555 1084(network)N
+841(assures)X
+1096(the)X
+1216(authenticity)X
+1616(of)X
+1705(the)X
+1825(maker)X
+2048(of)X
+2137(calls)X
+2306(from)X
+2484(the)X
+2604(associated)X
+2956(terminal.)X
+3285(In)X
+3374(order)X
+3566(to)X
+3650(remove)X
+3913(the)X
+555 1180(need)N
+742(for)X
+871(trust)X
+1047(in)X
+1143(our)X
+1284(local)X
+1474(network,)X
+1791(we)X
+1919(plan)X
+2091(to)X
+2187(replace)X
+2454(the)X
+2586(authentication)X
+3074(manager)X
+3385(by)X
+3499(a)X
+3569(Kerberos-like)X
+555 1276(system.)N
+817([\(null\)])X
+3 f
+555 1468(Discussion)N
+1 f
+555 1592(A)N
+638(fairly)X
+837(complete)X
+1156(version)X
+1417(of)X
+1509(Plan)X
+1676(9)X
+1741(was)X
+1891(built)X
+2061(in)X
+2147(1987)X
+2331(and)X
+2471(1988,)X
+2675(and)X
+2815(then)X
+2977(its)X
+3076(development)X
+3514(was)X
+3663(abandoned)X
+555 1688(for)N
+678(a)X
+743(number)X
+1017(of)X
+1113(aesthetic)X
+1423(and)X
+1568(technical)X
+1887(reasons.)X
+2197(In)X
+2293(May)X
+2468(of)X
+2563(1989)X
+2751(work)X
+2944(was)X
+3097(begun)X
+3321(on)X
+3429(a)X
+3493(completely)X
+3877(new)X
+555 1784(system,)N
+822(based)X
+1030(on)X
+1135(the)X
+1258(SGI)X
+1412(MIPS-based)X
+1833(multiprocessors,)X
+2385(using)X
+2583(the)X
+2705(\256rst)X
+2853(version)X
+3113(as)X
+3204(a)X
+3264(bootstrap)X
+3586(environment.)X
+555 1880(By)N
+674(October,)X
+979(the)X
+1103(CPU)X
+1284(server)X
+1507(could)X
+1711(compile)X
+1995(all)X
+2101(its)X
+2202(own)X
+2366(software,)X
+2689(using)X
+2888(the)X
+3012(\256rst-draft)X
+3341(\256le)X
+3469(server.)X
+3732(The)X
+3882(SGI)X
+555 1976(\256le)N
+683(server)X
+906(came)X
+1102(on)X
+1208(line)X
+1353(in)X
+1440(February)X
+1755(1990;)X
+1962(the)X
+2085(true)X
+2235(operating)X
+2563(system)X
+2810(kernel)X
+3036(at)X
+3119(its)X
+3219(core)X
+3383(was)X
+3533(taken)X
+3732(from)X
+3913(the)X
+555 2072(CPU)N
+735(server's)X
+1015(system,)X
+1282(but)X
+1409(the)X
+1532(\256le)X
+1659(server)X
+1881(is)X
+1959(otherwise)X
+2296(a)X
+2357(completely)X
+2738(separate)X
+3027(program)X
+3324(\(and)X
+3492(computer\).)X
+3886(The)X
+555 2168(CPU)N
+738(server's)X
+1021(system)X
+1271(was)X
+1424(ported)X
+1657(to)X
+1747(the)X
+1873(68020)X
+2101(in)X
+2191(13)X
+2299(hours)X
+2505(elapsed)X
+2774(time)X
+2943(on)X
+3050(November)X
+3416(12-13,)X
+3650(1989.)X
+3877(One)X
+555 2264(portability)N
+910(bug)X
+1052(was)X
+1199(found;)X
+1430(the)X
+1550(\256x)X
+1655(affected)X
+1936(two)X
+2077(lines)X
+2249(of)X
+2337(code.)X
+2550(At)X
+2651(the)X
+2770(time)X
+2933(of)X
+3021(writing)X
+3273(\(April)X
+3490(1990\),)X
+3718(work)X
+3904(has)X
+555 2360(just)N
+700(begun)X
+926(on)X
+1036(the)X
+1164(new)X
+1328(window)X
+1615(system;)X
+1888(it)X
+1961(should)X
+2203(be)X
+2308(running)X
+2586(well)X
+2753(before)X
+2988(this)X
+3132(paper)X
+3340(appears)X
+3615(\(July)X
+3804(1990\).)X
+555 2456(\(Until)N
+766(it)X
+830(is)X
+903(complete,)X
+1237(we)X
+1351(will)X
+1495(continue)X
+1791(to)X
+1873(use)X
+2000(the)X
+2118(terminal)X
+2405(software)X
+2702(from)X
+2878(the)X
+2996(1987-1988)X
+3363(implementation.\))X
+555 2580(All)N
+684(the)X
+809(authors)X
+1072(use)X
+1206(Plan)X
+1375(9)X
+1442(almost)X
+1682(exclusively;)X
+2096(only)X
+2265(the)X
+2390(lack)X
+2551(of)X
+2645(an)X
+2748(electronic)X
+3091(mail)X
+3259(facility,)X
+3532(which)X
+3754(is)X
+3833(being)X
+555 2676(addressed,)N
+919(prevents)X
+1218(us)X
+1316(from)X
+1498(moving)X
+1768(over)X
+1937(permanently.)X
+2404(Plan)X
+2572(9)X
+2638(is)X
+2717(up)X
+2823(and)X
+2965(running)X
+3240(and)X
+3382(comfortable)X
+3796(to)X
+3884(use,)X
+555 2772(although)N
+855(it)X
+919(is)X
+992(certainly)X
+1293(too)X
+1415(early)X
+1596(to)X
+1678(pass)X
+1836(\256nal)X
+1998(judgement.)X
+555 2896(The)N
+705(multiprocessor)X
+1205(operating)X
+1532(system)X
+1778(for)X
+1896(the)X
+2018(MIPS-based)X
+2438(CPU)X
+2617(server)X
+2838(has)X
+2969(454)X
+3113(lines)X
+3288(of)X
+3379(assembly)X
+3701(language,)X
+555 2992(more)N
+741(than)X
+900(half)X
+1046(of)X
+1134(which)X
+1351(saves)X
+1545(and)X
+1681(restores)X
+1951(registers)X
+2243(on)X
+2343(interrupts.)X
+2710(The)X
+2855(kernel)X
+3076(proper)X
+3306(contains)X
+3593(3647)X
+3773(lines)X
+3944(of)X
+555 3088(C)N
+632(plus)X
+789(774)X
+933(lines)X
+1108(of)X
+1198(header)X
+1436(\256les,)X
+1612(which)X
+1831(includes)X
+2121(all)X
+2224(process)X
+2488(control,)X
+2758(virtual)X
+2990(memory)X
+3280(support,)X
+3563(trap)X
+3711(handling,)X
+555 3184(and)N
+697(so)X
+794(on.)X
+940(There)X
+1154(are)X
+1279(1020)X
+1465(lines)X
+1642(of)X
+1735(code)X
+1913(to)X
+2001(interface)X
+2309(to)X
+2396(the)X
+2519(29)X
+2624(system)X
+2871(calls.)X
+3083(Much)X
+3295(of)X
+3387(the)X
+3510(functionality)X
+3944(of)X
+555 3280(the)N
+688(system)X
+945(is)X
+1033(contained)X
+1380(in)X
+1477(the)X
+1610(`drivers')X
+1922(that)X
+2077(implement)X
+2454(built-in)X
+2724(servers)X
+2986(such)X
+3167(as)X
+0 f
+3268(/proc)X
+1 f
+(;)S
+3564(these)X
+3763(and)X
+3913(the)X
+555 3376(network)N
+842(software)X
+1143(add)X
+1283(another)X
+1548(9511)X
+1732(lines)X
+1907(of)X
+1998(code.)X
+2214(Most)X
+2402(of)X
+2493(this)X
+2632(code)X
+2808(is)X
+2885(identical)X
+3185(on)X
+3289(the)X
+3411(68020)X
+3635(version;)X
+3917(for)X
+555 3472(instance,)N
+871(all)X
+984(the)X
+1115(code)X
+1300(to)X
+1394(implement)X
+1768(processes,)X
+2128(including)X
+2462(the)X
+2592(process)X
+2865(switcher)X
+3169(and)X
+3317(the)X
+0 f
+3447(fork)X
+1 f
+3671(and)X
+0 f
+3819(exec)X
+1 f
+555 3568(system)N
+802(calls,)X
+994(is)X
+1072(identical)X
+1373(in)X
+1460(the)X
+1583(two)X
+1728(versions;)X
+2042(the)X
+2164(peculiar)X
+2447(properties)X
+2792(of)X
+2883(each)X
+3055(processor)X
+3387(are)X
+3510(encapsulated)X
+3949(in)X
+555 3664(two)N
+697(\256ve-line)X
+986(assembler)X
+1329(routines.)X
+1649(\(The)X
+1823(code)X
+1997(for)X
+2113(the)X
+2233(respective)X
+2581(MMU's)X
+2861(is)X
+2936(quite)X
+3118(different,)X
+3437(although)X
+3739(the)X
+3859(page)X
+555 3760(fault)N
+732(handler)X
+1003(is)X
+1086(substantially)X
+1520(the)X
+1648(same.\))X
+1890(It)X
+1969(is)X
+2052(only)X
+2224(fair)X
+2366(to)X
+2458(admit,)X
+2690(however,)X
+3017(that)X
+3167(the)X
+3295(compilers)X
+3641(for)X
+3764(the)X
+3891(two)X
+555 3856(machines)N
+896(are)X
+1033(closely)X
+1298(related,)X
+1575(and)X
+1729(the)X
+1865(operating)X
+2206(system)X
+2466(may)X
+2642(depend)X
+2912(on)X
+3030(properties)X
+3388(of)X
+3492(the)X
+3627(compiler)X
+3949(in)X
+555 3952(unknown)N
+873(ways.)X
+555 4076(The)N
+708(system)X
+958(is)X
+1039(ef\256cient.)X
+1370(On)X
+1496(the)X
+1621(four-processor)X
+2117(machine)X
+2416(connected)X
+2769(to)X
+2858(the)X
+2983(MIPS)X
+3196(\256le)X
+3325(server,)X
+3569(the)X
+3694(45)X
+3801(source)X
+555 4172(\256les)N
+710(of)X
+799(the)X
+919(operating)X
+1244(system)X
+1488(compile)X
+1768(in)X
+1851(about)X
+2050(ten)X
+2169(seconds)X
+2444(of)X
+2532(real)X
+2674(time)X
+2837(and)X
+2974(load)X
+3133(in)X
+3216(another)X
+3478(ten.)X
+3637(\(The)X
+3810(loader)X
+555 4268(runs)N
+725(single-threaded.\))X
+1299(Partly)X
+1522(due)X
+1670(to)X
+1764(the)X
+1894(register-saving)X
+2403(convention)X
+2791(of)X
+2890(the)X
+3020(compiler,)X
+3357(the)X
+3487(null)X
+3642(system)X
+3895(call)X
+555 4364(takes)N
+743(only)X
+907(7)X
+969(microseconds)X
+1432(on)X
+1534(the)X
+1654(MIPS,)X
+1882(about)X
+2082(half)X
+2229(of)X
+2318(which)X
+2536(is)X
+2611(attributed)X
+2940(to)X
+3024(relatively)X
+3349(slow)X
+3522(memory)X
+3811(on)X
+3913(the)X
+555 4460(multiprocessor.)N
+1091(A)X
+1169(process)X
+1430(fork)X
+1584(takes)X
+1769(700)X
+1909(microseconds)X
+2370(irrespective)X
+2765(of)X
+2852(the)X
+2970(process's)X
+3289(size.)X
+555 4584(Plan)N
+725(9)X
+792(does)X
+966(not)X
+1095(implement)X
+1464(lightweight)X
+1855(processes)X
+2190(explicitly.)X
+2559(We)X
+2698(are)X
+2824(uneasy)X
+3074(about)X
+3279(deciding)X
+3582(where)X
+3806(on)X
+3913(the)X
+555 4680(continuum)N
+924(from)X
+1107(\256ne-grained)X
+1522 0.1985(hardware-supported)AX
+2192(parallelism)X
+2574(to)X
+2662(the)X
+2786(usual)X
+2981(timesharing)X
+3385(notion)X
+3615(of)X
+3708(a)X
+3770(process)X
+555 4776(we)N
+691(should)X
+946(provide)X
+1233(support)X
+1515(for)X
+1651(user)X
+1827(multiprocessing.)X
+2420(Existing)X
+2728(de\256nitions)X
+3107(of)X
+3216(threads)X
+3490(and)X
+3647(lightweight)X
+555 4872(processes)N
+893(seem)X
+1087(arbitrary)X
+1393(and)X
+1538(raise)X
+1719(more)X
+1913(questions)X
+2244(than)X
+2411(they)X
+2578(resolve.)X
+2859([\(null\)])X
+3120(We)X
+3261(prefer)X
+3483(to)X
+3574(have)X
+3755(a)X
+3820(single)X
+555 4968(kind)N
+728(of)X
+826(process)X
+1097(and)X
+1243(to)X
+1335(permit)X
+1574(multiple)X
+1870(processes)X
+2208(to)X
+2300(share)X
+2500(their)X
+2677(address)X
+2948(space.)X
+3197(With)X
+3387(the)X
+3515(ability)X
+3749(to)X
+3841(share)X
+555 5064(local)N
+733(memory)X
+1022(and)X
+1160(with)X
+1324(ef\256cient)X
+1609(process)X
+1872(creation)X
+2153(and)X
+2291(switching,)X
+2644(both)X
+2808(of)X
+2897(which)X
+3115(are)X
+3236(in)X
+3320(Plan)X
+3484(9,)X
+3566(we)X
+3682(can)X
+3815(match)X
+555 5160(the)N
+673(functionality)X
+1102(of)X
+1189(threads)X
+1441(without)X
+1705(taking)X
+1925(a)X
+1981(stand)X
+2170(on)X
+2270(how)X
+2428(users)X
+2613(should)X
+2846(multiprocess.)X
+555 5284(Process)N
+831(migration)X
+1173(is)X
+1257(also)X
+1417(deliberately)X
+1827(absent)X
+2063(from)X
+2250(Plan)X
+2423(9.)X
+2534(Although)X
+2866(Plan)X
+3038(9)X
+3108(makes)X
+3343(it)X
+3417(easy)X
+3590(to)X
+3682(instantiate)X
+555 5380(processes)N
+885(where)X
+1104(they)X
+1264(can)X
+1398(most)X
+1575(effectively)X
+1941(run,)X
+2090(it)X
+2156(does)X
+2325(nothing)X
+2591(explicit)X
+2853(to)X
+2936(make)X
+3131(this)X
+3267(happen.)X
+3560(The)X
+3706(compiler,)X
+555 5476(for)N
+674(instance,)X
+982(does)X
+1154(not)X
+1281(arrange)X
+1548(that)X
+1693(it)X
+1762(run)X
+1894(on)X
+1999(the)X
+2122(CPU)X
+2302(server.)X
+2563(We)X
+2699(prefer)X
+2916(to)X
+3002(do)X
+3106 0.2500(coarse-grained)AX
+3604(allocation)X
+3944(of)X
+555 5572(computing)N
+928(resources)X
+1263(simply)X
+1511(by)X
+1622(running)X
+1901(each)X
+2079(new)X
+2243(command)X
+2589(interpreter)X
+2954(on)X
+3064(a)X
+3130(lightly-loaded)X
+3609(CPU)X
+3794(server.)X
+555 5668(Reasonable)N
+945(management)X
+1375(of)X
+1462(computing)X
+1824(resources)X
+2148(renders)X
+2405(process)X
+2666(migration)X
+2997(unnecessary.)X
+
+9 p
+%%Page: 9 9
+0(Courier)xf 0 f
+10 s 0 xH 0 xS 0 f
+1 f
+2216 384(-)N
+2263(9)X
+2323(-)X
+555 672(Other)N
+760(aspects)X
+1014(of)X
+1102(the)X
+1221(system)X
+1464(lead)X
+1619(to)X
+1702(other)X
+1888(ef\256ciencies.)X
+2315(A)X
+2394(large)X
+2576(single-threaded)X
+3092(chess)X
+3287(database)X
+3585(problem)X
+3873(runs)X
+555 768(about)N
+754(four)X
+909(times)X
+1103(as)X
+1190(fast)X
+1326(on)X
+1426(Plan)X
+1588(9)X
+1648(as)X
+1735(on)X
+1835(the)X
+1953(same)X
+2138(machine)X
+2430(running)X
+2699(commercial)X
+3098(software)X
+3395(because)X
+3670(the)X
+3788(remote)X
+555 864(cache)N
+764(on)X
+869(the)X
+992(\256le)X
+1119(server)X
+1341(is)X
+1419(so)X
+1515(large.)X
+1741(In)X
+1832(general,)X
+2113(most)X
+2292(\256le)X
+2418(I/O)X
+2549(is)X
+2626(done)X
+2806(by)X
+2910(direct)X
+3117(DMA)X
+3328(from)X
+3508(the)X
+3630(\256le)X
+3756(server's)X
+555 960(cache;)N
+781(the)X
+899(\256le)X
+1021(server)X
+1238(rarely)X
+1446(needs)X
+1649(to)X
+1731(read)X
+1890(from)X
+2066(disk)X
+2219(at)X
+2297(all.)X
+555 1084(Much)N
+763(of)X
+851(Plan)X
+1014(9)X
+1075(is)X
+1148(straightforward.)X
+1703(The)X
+1848(individual)X
+2192(pieces)X
+2413(that)X
+2553(make)X
+2747(it)X
+2811(up)X
+2911(are)X
+3030(relatively)X
+3353(ordinary;)X
+3667(its)X
+3762(unusual)X
+555 1180(aspects)N
+812(are)X
+936(in)X
+1023(how)X
+1186(the)X
+1309(pieces)X
+1535(are)X
+1659(put)X
+1786(together.)X
+2114(As)X
+2228(a)X
+2288(case)X
+2451(in)X
+2537(point,)X
+2745(the)X
+2867(recent)X
+3088(interest)X
+3348(in)X
+3434(using)X
+3631(X)X
+3713(terminals)X
+555 1276(connected)N
+905(to)X
+991(timeshared)X
+1367(hosts)X
+1555(might)X
+1765(seem)X
+1954(to)X
+2040(be)X
+2140(similar)X
+2386(in)X
+2472(spirit)X
+2659(to)X
+2744(how)X
+2905(Plan)X
+3070(9)X
+3133(terminals)X
+3454(are)X
+3576(used,)X
+3766(but)X
+3891(that)X
+555 1372(is)N
+633(a)X
+694(mistaken)X
+1008(impression.)X
+1424(The)X
+1574(Gnot,)X
+1779(although)X
+2084(similar)X
+2331(in)X
+2418(hardware)X
+2743(power)X
+2969(to)X
+3055(a)X
+3115(typical)X
+3357(X)X
+3439(terminal,)X
+3750(serves)X
+3975(a)X
+555 1468(much)N
+757(higher-level)X
+1169(function)X
+1460(in)X
+1546(the)X
+1668(computing)X
+2034(environment.)X
+2503(It)X
+2576(is)X
+2653(a)X
+2712(fully)X
+2886(programmable)X
+3377(computer)X
+3703(running)X
+3975(a)X
+555 1564(virtual)N
+785(memory)X
+1073(operating)X
+1397(system)X
+1640(that)X
+1781(maintains)X
+2113(its)X
+2208(user's)X
+2420(view)X
+2596(of)X
+2683(the)X
+2801(entire)X
+3004(Plan)X
+3166(9)X
+3226(system.)X
+3508(It)X
+3577(of\257oads)X
+3855(from)X
+555 1660(the)N
+676(CPU)X
+854(server)X
+1073(all)X
+1175(the)X
+1295(bookkeeping)X
+1731(and)X
+1869(I/O)X
+1998(intensive)X
+2309(chores)X
+2541(that)X
+2683(a)X
+2741(window)X
+3021(system)X
+3265(must)X
+3442(perform.)X
+3763(It)X
+3834(is)X
+3909(not)X
+555 1756(really)N
+770(a)X
+838(workstation)X
+1248(either;)X
+1485(for)X
+1611(example)X
+1915(one)X
+2063(would)X
+2295(rarely)X
+2515(bother)X
+2751(to)X
+2844(compile)X
+3133(on)X
+3244(the)X
+3373(Gnot,)X
+3584(although)X
+3895(one)X
+555 1852(would)N
+782(certainly)X
+1090(run)X
+1224(a)X
+1287(text)X
+1434(editor)X
+1648(there.)X
+1876(Like)X
+2050(the)X
+2175(other)X
+2367(pieces)X
+2595(of)X
+2689(Plan)X
+2858(9,)X
+2945(the)X
+3069(Gnot's)X
+3313(strength)X
+3597(derives)X
+3855(from)X
+555 1948(careful)N
+799(specialisation)X
+1255(in)X
+1337(concert)X
+1594(with)X
+1756(other)X
+1941(specialised)X
+2313(components.)X
+3 f
+555 2140(Acknowledgements)N
+1 f
+755 2264(Many)N
+969(people)X
+1210(helped)X
+1451(build)X
+1642(the)X
+1767(system.)X
+2056(We)X
+2195(would)X
+2421(like)X
+2567(especially)X
+2914(to)X
+3002(thank)X
+3206(Bart)X
+3370(Locanthi,)X
+3701(who)X
+3865(built)X
+555 2360(the)N
+675(Gnot)X
+856(and)X
+993(encouraged)X
+1385(us)X
+1477(to)X
+1560(program)X
+1853(it;)X
+1940(Tom)X
+2112(Duff,)X
+2305(who)X
+2464(wrote)X
+2668(the)X
+2787(command)X
+3124(interpreter)X
+0 f
+3480(rc)X
+1 f
+(,)S
+3617(Tom)X
+3789(Killian)X
+555 2456(and)N
+710(Ted)X
+874(Kowalski,)X
+1240(who)X
+1417(cheerfully)X
+1782(endured)X
+2080(early)X
+2280(versions)X
+2586(of)X
+2692(the)X
+2828(software;)X
+3165(and)X
+3319(Dennis)X
+3584(Ritchie,)X
+3873(who)X
+555 2552(frequently)N
+905(provided)X
+1210(us)X
+1301(with)X
+1463(much-needed)X
+1916(wisdom.)X
+3 f
+555 2744(References)N
+555 2964(References)N
+1 f
+555 3116(\(null\).M.)N
+869(J.)X
+943(Accetta,)X
+1232(Robert)X
+1473(Baron,)X
+1712(William)X
+1997(Bolosky,)X
+2305(David)X
+2523(Golub,)X
+2765(Richard)X
+3041(Rashid,)X
+3305(Avadis)X
+3554(Tevanian,)X
+3895(and)X
+755 3212(Michael)N
+1042(Young,)X
+1304(``Mach:)X
+1587(A)X
+1668(New)X
+1843(Kernel)X
+2085(Foundation)X
+2472(for)X
+2589(UNIX)X
+2813(Development,'')X
+2 f
+3342(USENIX)X
+3641(Conference)X
+755 3308(Proceedings)N
+1 f
+1156(,)X
+1196(Atlanta,)X
+1472(GA,)X
+1628(July,)X
+1801(1986.)X
+555 3432(\(null\).T.)N
+847(Duff,)X
+1042(``Rc)X
+9 f
+1208(-)X
+1 f
+1275(A)X
+1355(Shell)X
+1541(for)X
+1657(Plan)X
+1821(9)X
+1883(and)X
+2021(UNIX,'')X
+2 f
+2318(UNIX)X
+2527(Programmer's)X
+3021(Manual,)X
+3312(Tenth)X
+3516(Edition)X
+1 f
+3751(,)X
+3793(AT&T)X
+755 3528(Bell)N
+908(Laboratories,)X
+1354(Murray)X
+1615(Hill,)X
+1779(NJ,)X
+1908(1990.)X
+555 3652(\(null\).A.)N
+862(G.)X
+969(Fraser,)X
+1219(``Datakit)X
+9 f
+1538(-)X
+1 f
+1611(A)X
+1698(Modular)X
+2002(Network)X
+2311(for)X
+2433(Synchronous)X
+2879(and)X
+3023(Asynchronous)X
+3514(Traf\256c,'')X
+2 f
+3835(Proc.)X
+755 3748(Int.)N
+884(Conf.)X
+1079(on)X
+1179(Commun.)X
+1 f
+1488(,)X
+1528(Boston,)X
+1794(MA,)X
+1963(June)X
+2130(1980.)X
+555 3872(\(null\).Brian)N
+954(W.)X
+1071(Kernighan)X
+1431(and)X
+1568(Rob)X
+1722(Pike,)X
+2 f
+1905(The)X
+2046(UNIX)X
+2254(Programming)X
+2724(Environment,)X
+1 f
+3178(Prentice-Hall,)X
+3646(Englewood)X
+755 3968(Cliffs,)N
+977(NJ,)X
+1106(1984.)X
+555 4092(\(null\).T.)N
+850(J.)X
+927(Killian,)X
+1195(``Processes)X
+1587(as)X
+1680(Files,'')X
+2 f
+1935(USENIX)X
+2237(Summer)X
+2526(Conference)X
+2921(Proceedings)X
+1 f
+3322(,)X
+3367(Salt)X
+3516(Lake)X
+3702(City,)X
+3884(UT,)X
+755 4188(USA,)N
+955(June)X
+1122(1984.)X
+555 4312(\(null\).R.)N
+858(M)X
+959(Metcalfe)X
+1275(and)X
+1421(D.)X
+1529(R.)X
+1632(Boggs,)X
+2 f
+1886(The)X
+2036(Ethernet)X
+2341(Local)X
+2552(Network:)X
+2879(Three)X
+3095(Reports,)X
+1 f
+3393(XEROX)X
+3698(Palo)X
+3869(Alto)X
+755 4408(Research)N
+1070(Center,)X
+1324(February)X
+1634(1980.)X
+555 4532(\(null\).S.)N
+841(P.)X
+927(Miller,)X
+1169(C.)X
+1264(Neumann,)X
+1618(J.)X
+1690(I.)X
+1758(Schiller,)X
+2048(and)X
+2185(J.)X
+2257(H.)X
+2356(Saltzer,)X
+2 f
+2620(Kerberos)X
+2939(Authentication)X
+3431(and)X
+3572(Authorization)X
+755 4628(System,)N
+1 f
+1018(MIT,)X
+1205(1987.)X
+555 4752(\(null\).R.)N
+859(Pike,)X
+1052(``Graphics)X
+1427(in)X
+1520(Overlapping)X
+1952(Bitmap)X
+2218(Layers,'')X
+2 f
+2542(Transactions)X
+2990(on)X
+3101(Graphics)X
+1 f
+3399(,)X
+3449(vol.)X
+3601(2,)X
+3691(no.)X
+3821(2,)X
+3911(pp.)X
+755 4848(135-160.)N
+555 4972(\(null\).R.)N
+848(Pike,)X
+1030(``A)X
+1162(Concurrent)X
+1543(Window)X
+1839(System,'')X
+2 f
+2168(Computing)X
+2543(Systems)X
+1 f
+2797(,)X
+2837(vol.)X
+2979(2,)X
+3059(no.)X
+3179(2,)X
+3259(pp.)X
+3379(133-153.)X
+555 5096(\(null\).S.)N
+839(Quinlan,)X
+1137(``A)X
+1269(Cached)X
+1530(WORM)X
+1808(File)X
+1952(System,'')X
+2 f
+2281(Software)X
+9 f
+2585(-)X
+2 f
+2649(Practice)X
+2941(and)X
+3081(Experience)X
+1 f
+3443(,)X
+3483(p.)X
+3563(To)X
+3672(appear.)X
+555 5220(\(null\).D.)N
+856(M.)X
+970(Ritchie)X
+1224(and)X
+1363(K.)X
+1464(Thompson,)X
+1849(``The)X
+2051(UNIX)X
+2275(Time-Sharing)X
+2743(System,'')X
+2 f
+3075(Comm.)X
+3326(Assoc.)X
+3555(Comp.)X
+3788(Mach.)X
+1 f
+3991(,)X
+755 5316(vol.)N
+897(17,)X
+1017(no.)X
+1137(7,)X
+1217(pp.)X
+1337(365-375,)X
+1644(July)X
+1797(1974.)X
+
+9 p
+%%Trailer
+xt
+
+xs
